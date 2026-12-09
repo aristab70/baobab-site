@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://baobabsuper.app/sitemap-index.xml

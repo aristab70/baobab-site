@@ -1,0 +1,10 @@
+---
+// Logo officiel Baobab (assets/img/logo-nav.jpg du site actuel), jamais redessine.
+import { Image } from 'astro:assets';
+import logo from '~/assets/images/baobab/logo.jpg';
+---
+
+<span class="self-center flex items-center gap-2.5 whitespace-nowrap">
+  <Image src={logo} alt="" width={40} height={38} class="h-9 w-auto rounded-md" loading="eager" />
+  <span class="font-heading text-2xl font-semibold tracking-tight text-heading">Baobab</span>
+</span>

@@ -1,0 +1,1149 @@
+---
+// Accueil Baobab sur AstroWind. Tous les textes viennent de src/data/baobab.json,
+// extrait du site actuel par outils/extraire_contenu.py : rien n'est reecrit de memoire.
+import Layout from '~/layouts/PageLayout.astro';
+import { Image } from 'astro:assets';
+import d from '~/data/baobab.json';
+import expansion from '~/data/expansion.json';
+import expansionHtml from '~/data/expansion.html?raw';
+import '~/styles/expansion.css';
+import ecranAccueil from '~/assets/images/baobab/ecran-accueil.png';
+import ecranMessage from '~/assets/images/baobab/ecran-message.png';
+import ecranPay from '~/assets/images/baobab/ecran-pay.png';
+
+const metadata = {
+  title: "Baobab — L'application qui fait tout",
+  ignoreTitleTemplate: true,
+};
+
+// lisere de couleur par univers (meme correspondance que le site actuel)
+const couleur: Record<string, string> = {
+  trust: '#8B6508',
+  office: '#1E6091',
+  social: '#6B2D5C',
+  pay: '#0F4C3F',
+  hub: '#C2410C',
+  mgmt: '#0F7A4A',
+};
+const nbModules = d.univers.reduce((n, u) => n + u.modules.length, 0);
+const notePortes = d.note_portes.split(' Qui construit')[0];
+
+const ecrans = [
+  { src: ecranAccueil, titre: 'Bao Home & Trust', texte: 'Votre identité, votre palier et votre score de confiance.' },
+  { src: ecranMessage, titre: 'Message & Office', texte: 'Messagerie, appels, courrier, documents : douze modules réunis.' },
+  { src: ecranPay, titre: 'Bao Pay & Wallet', texte: 'Scanner, envoyer, recevoir, retirer.' },
+];
+
+const pays = [
+  ['Afrique Centrale', [['CM|+237|🇨🇲', 'Cameroun'], ['GA|+241|🇬🇦', 'Gabon'], ['CG|+242|🇨🇬', 'Congo-Brazzaville'], ['CD|+243|🇨🇩', 'RD Congo'], ['CF|+236|🇨🇫', 'Centrafrique'], ['TD|+235|🇹🇩', 'Tchad'], ['GQ|+240|🇬🇶', 'Guinée Équatoriale']]],
+  ["Afrique de l'Ouest", [['NG|+234|🇳🇬', 'Nigeria'], ['SN|+221|🇸🇳', 'Sénégal'], ['CI|+225|🇨🇮', "Côte d'Ivoire"], ['GH|+233|🇬🇭', 'Ghana'], ['BJ|+229|🇧🇯', 'Bénin'], ['BF|+226|🇧🇫', 'Burkina Faso'], ['ML|+223|🇲🇱', 'Mali']]],
+  ["Afrique de l'Est", [['KE|+254|🇰🇪', 'Kenya'], ['TZ|+255|🇹🇿', 'Tanzanie'], ['UG|+256|🇺🇬', 'Ouganda'], ['RW|+250|🇷🇼', 'Rwanda'], ['ET|+251|🇪🇹', 'Éthiopie']]],
+  ['Afrique du Nord', [['MA|+212|🇲🇦', 'Maroc'], ['DZ|+213|🇩🇿', 'Algérie'], ['TN|+216|🇹🇳', 'Tunisie'], ['EG|+20|🇪🇬', 'Égypte']]],
+  ['Afrique Australe', [['ZA|+27|🇿🇦', 'Afrique du Sud'], ['AO|+244|🇦🇴', 'Angola'], ['MZ|+258|🇲🇿', 'Mozambique']]],
+  ['Diaspora & Autres', [['FR|+33|🇫🇷', 'France'], ['BE|+32|🇧🇪', 'Belgique'], ['CA|+1|🇨🇦', 'Canada'], ['US|+1|🇺🇸', 'États-Unis'], ['GB|+44|🇬🇧', 'Royaume-Uni'], ['DE|+49|🇩🇪', 'Allemagne'], ['OTHER|+?|🌍', 'Autre pays']]],
+] as const;
+const profilsForm = [
+  ['citoyen', 'Citoyen'],
+  ['entrepreneur', 'Entrepreneur'],
+  ['entreprise', 'Entreprise'],
+  ['investisseur', 'Investisseur'],
+  ['developpeur', 'Développeur'],
+  ['institution', 'Institution'],
+];
+---
+
+<Layout metadata={metadata}>
+  <div class="bao">
+    <!-- ═══ HERO ═══ -->
+    <section class="relative overflow-hidden">
+      <div class="hero-fond" aria-hidden="true"></div>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 md:pt-16 md:pb-24 grid lg:grid-cols-[1.15fr_.85fr] gap-12 lg:gap-8 items-center">
+        <div>
+          <p class="etiquette text-[var(--bao-or-fonce)] mb-5 flex items-center gap-2">
+            <span class="point-vivant" aria-hidden="true"></span> Bêta fermée · Cameroun
+          </p>
+          <h1 class="titre-hero">
+            Une seule app pour tout faire <em>en Afrique.</em>
+          </h1>
+          <!-- l'arbre Baobab vivant, dans son carre papier flottant (repris du site actuel) -->
+          <div class="hero-logo-wrap">
+            <div class="hero-logo-shadow"></div>
+            <canvas
+              id="heroTree"
+              class="hero-tree"
+              width="544"
+              height="520"
+              role="img"
+              aria-label="Baobab — l'arbre numérique africain, animé"></canvas>
+          </div>
+          <p class="mt-6 text-lg md:text-xl text-[var(--bao-gris)] max-w-xl leading-relaxed">{d.hero.sous_titre}</p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#rejoindre" class="btn-primary">Rejoindre la bêta</a>
+            <a href="#pourquoi" class="btn-secondary">Découvrir Baobab</a>
+          </div>
+          <p class="etiquette mt-8 text-[var(--bao-gris)]">{d.hero.tagline}</p>
+          <p class="mt-2 text-sm text-[var(--bao-gris)]">App Store et Google Play : bientôt.</p>
+        </div>
+        <figure class="scene relative mx-auto w-[260px] sm:w-[300px] lg:w-[320px]">
+          <div class="anneau" aria-hidden="true"></div>
+          <div class="telephone telephone-hero" data-incline="14">
+            <Image
+              src={ecranAccueil}
+              alt="Écran d'accueil de Baobab : Bao Home & Trust, recherche, carte d'identité numérique"
+              widths={[300, 400, 640]}
+              sizes="(min-width: 1024px) 320px, 300px"
+              loading="eager"
+              class="w-full h-auto block"
+            />
+          </div>
+          <figcaption class="etiquette text-center mt-4 text-[var(--bao-gris)]">Écran réel du prototype</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ═══ POURQUOI : la realite, puis la reponse ═══ -->
+    <section id="pourquoi" class="scroll-mt-20 py-16 md:py-24 border-t border-[var(--bao-lin)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">{d.entete_pourquoi.kicker}</p>
+          <h2 class="titre-section mt-3">{d.entete_pourquoi.titre} <em>{d.entete_pourquoi.titre_em}</em></h2>
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">
+            La preuve, pilier par pilier : <i class="font-heading">la réalité</i> d'abord, <b class="text-[var(--bao-vert)]">la réponse</b> ensuite.
+          </p>
+        </header>
+        <ol class="mt-12 piliers">
+          {
+            d.piliers.map((p, i) => (
+              <li class="pilier">
+                <div class="pilier-realite">
+                  <span class="etiquette">Pilier {i + 1} · La réalité</span>
+                  <p>{p.realite}</p>
+                </div>
+                <div class="pilier-noeud" aria-hidden="true" />
+                <div class="pilier-reponse">
+                  <span class="etiquette text-[var(--bao-or-fonce)]">La réponse</span>
+                  <h3>{p.titre}</h3>
+                  <details>
+                    <summary>{p.reponse_courte}</summary>
+                    <p>{p.reponse.slice(p.reponse_courte.length).trim()}</p>
+                    <ul class="flex flex-wrap gap-1.5 mt-3">
+                      {p.tags.map((t) => (
+                        <li class="puce">{t}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ LE PRODUIT : ecrans reels ═══ -->
+    <section class="bande-verte py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-2xl">
+          <p class="etiquette text-[var(--bao-or)]">Le produit</p>
+          <h2 class="titre-section mt-3 text-[var(--bao-ivoire)]">Six univers, <em>une seule barre.</em></h2>
+          <p class="mt-5 text-lg text-[#f6f1e7b3]">
+            Home, Message, Social, Pay, Hub, Support : tout se rejoint depuis la même barre, en bas de l'écran. Ces
+            images sont des captures du prototype, avec un compte invité.
+          </p>
+        </header>
+        <div class="trio mt-12 grid sm:grid-cols-3 gap-10 sm:gap-6">
+          {
+            ecrans.map((e) => (
+              <figure>
+                <div class="telephone telephone-petit" data-incline="10">
+                  <Image src={e.src} alt={`Écran ${e.titre} du prototype Baobab`} widths={[260, 400, 560]} sizes="(min-width: 640px) 30vw, 80vw" class="w-full h-auto block" />
+                </div>
+                <figcaption class="mt-5 text-center">
+                  <span class="font-heading text-xl text-[var(--bao-ivoire)]">{e.titre}</span>
+                  <span class="block text-sm text-[#f6f1e799] mt-1">{e.texte}</span>
+                </figcaption>
+              </figure>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ HUIT PORTES ═══ -->
+    <section id="ecosysteme" class="scroll-mt-20 py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">{d.entete_portes.kicker}</p>
+          <h2 class="titre-section mt-3" set:html={d.entete_portes.titre_html} />
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">{d.entete_portes.chapeau}</p>
+        </header>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {
+            d.portes.map((p) => (
+              <article class="carte" data-incline="6">
+                <span class="etiquette text-[var(--bao-or-fonce)]">{p.pour}</span>
+                <h3 class="font-heading text-xl leading-snug mt-2 text-heading">{p.nom}</h3>
+                <p class="realite-courte mt-3">{p.realite}</p>
+                <p class="mt-3 text-[15px] leading-relaxed">{p.reponse}</p>
+                {p.lien && (
+                  <a class="lien-carte" href={p.lien.href.startsWith('#') ? '/' + p.lien.href : p.lien.href}>
+                    {p.lien.texte} <span aria-hidden="true">→</span>
+                  </a>
+                )}
+              </article>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-sm text-[var(--bao-gris)]">{notePortes}</p>
+      </div>
+    </section>
+
+    <!-- ═══ MODULES ═══ -->
+    <section id="modules" class="scroll-mt-20 py-16 md:py-24 bg-[var(--bao-ivoire)] border-y border-[var(--bao-lin)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">87 modules · 6 univers</p>
+          <h2 class="titre-section mt-3">Tout ce dont vous avez besoin <em>au quotidien.</em></h2>
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">
+            De la messagerie à la gestion d'entreprise, en passant par le streaming et les services gouvernementaux — chaque
+            service parle aux autres. Les {nbModules} modules ci-dessous sont décrits en détail ; les autres sont au catalogue.
+          </p>
+        </header>
+        <div class="mt-12 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {
+            d.univers.map((u) => (
+              <details class="univers" data-incline="4" style={`--lisere:${couleur[u.cle]}`}>
+                <summary>
+                  <span class="flex items-baseline justify-between gap-3">
+                    <span class="font-heading text-2xl text-heading">{u.nom}</span>
+                    <span class="etiquette text-[var(--bao-gris)]">{u.modules.length} modules</span>
+                  </span>
+                  <span class="flex flex-wrap gap-1.5 mt-4">
+                    {u.modules.map((m) => (
+                      <span class="puce puce-module">{m.nom}</span>
+                    ))}
+                  </span>
+                  <span class="voir-plus">Ce que fait chaque module</span>
+                </summary>
+                <ul class="mt-4 space-y-4">
+                  {u.modules.map((m) => (
+                    <li>
+                      <b class="text-heading">{m.nom}</b>
+                      <span class="block text-sm italic font-heading text-[var(--bao-gris)] mt-0.5">{m.parce}</span>
+                      <span class="block text-sm mt-0.5">{m.fonction}</span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BAO MESH ═══ -->
+    <section id="mesh" class="scroll-mt-20 bande-verte py-16 md:py-24 overflow-hidden">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="etiquette text-[var(--bao-or)]">{d.mesh.kicker}</p>
+          <h2 class="titre-section mt-3 text-[var(--bao-ivoire)]">{d.mesh.titre} <em>{d.mesh.titre_em}</em></h2>
+          <p class="mt-5 text-lg text-[#f6f1e7b3]">{d.mesh.chapeau}</p>
+          <ul class="mt-10 space-y-6">
+            {
+              d.mesh.points.map((p) => (
+                <li class="flex gap-4">
+                  <span class="mesh-point" aria-hidden="true" />
+                  <span>
+                    <b class="block text-[var(--bao-ivoire)] font-semibold">{p.titre}</b>
+                    <span class="block mt-1 text-[#f6f1e7a6] leading-relaxed">{p.texte}</span>
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="maillage" aria-hidden="true">
+          <svg viewBox="0 0 400 400" class="w-full max-w-md mx-auto">
+            <g fill="none" stroke="#d9a426" stroke-opacity=".28" stroke-width="1">
+              <circle cx="200" cy="200" r="60"></circle>
+              <circle cx="200" cy="200" r="120"></circle>
+              <circle cx="200" cy="200" r="180"></circle>
+            </g>
+            <g stroke="#f6f1e7" stroke-opacity=".35" stroke-width="1.2" class="liens">
+              <line x1="200" y1="200" x2="110" y2="130"></line>
+              <line x1="200" y1="200" x2="300" y2="150"></line>
+              <line x1="200" y1="200" x2="250" y2="300"></line>
+              <line x1="110" y1="130" x2="70" y2="250"></line>
+              <line x1="250" y1="300" x2="140" y2="320"></line>
+              <line x1="300" y1="150" x2="350" y2="260"></line>
+              <line x1="110" y1="130" x2="190" y2="60"></line>
+              <line x1="140" y1="320" x2="70" y2="250"></line>
+            </g>
+            <g fill="#f6f1e7">
+              <circle cx="110" cy="130" r="6"></circle>
+              <circle cx="300" cy="150" r="6"></circle>
+              <circle cx="250" cy="300" r="6"></circle>
+              <circle cx="70" cy="250" r="5"></circle>
+              <circle cx="140" cy="320" r="5"></circle>
+              <circle cx="350" cy="260" r="5"></circle>
+              <circle cx="190" cy="60" r="5"></circle>
+            </g>
+            <circle cx="200" cy="200" r="11" fill="#d9a426" class="coeur"></circle>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ EXPANSION : phases et carte d'Afrique (reprises telles quelles du site actuel) ═══ -->
+    <section id="roadmap" class="scroll-mt-20 py-16 md:py-24 bg-[var(--bao-ivoire)] border-b border-[var(--bao-lin)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">Feuille de route</p>
+          <h2 class="titre-section mt-3">De Yaoundé à 50+ pays. <em>4 phases, 6 vagues continentales.</em></h2>
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">{expansion.chapeau}</p>
+        </header>
+        <div class="rm-cadre mt-12" set:html={expansionHtml} />
+      </div>
+    </section>
+
+    <!-- ═══ SIX PROFILS ═══ -->
+    <section id="profils" class="scroll-mt-20 py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">{d.entete_profils.kicker}</p>
+          <h2 class="titre-section mt-3" set:html={d.entete_profils.titre_html} />
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">{d.entete_profils.chapeau}</p>
+        </header>
+        <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {
+            d.profils.map((p) => (
+              <article class="carte" data-incline="6">
+                <span class="etiquette text-[var(--bao-or-fonce)]">{p.pour}</span>
+                <h3 class="font-heading text-xl mt-2 text-heading">{p.nom}</h3>
+                <p class="realite-courte mt-3">{p.realite}</p>
+                <p class="mt-3 text-[15px] leading-relaxed">{p.reponse}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="mt-6 text-sm text-[var(--bao-gris)]">{d.note_profils}</p>
+      </div>
+    </section>
+
+    <!-- ═══ TROIS PARTIS PRIS ═══ -->
+    <section id="partis-pris" class="scroll-mt-20 py-16 md:py-24 bg-[var(--bao-ivoire)] border-y border-[var(--bao-lin)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">{d.entete_partis.kicker}</p>
+          <h2 class="titre-section mt-3" set:html={d.entete_partis.titre_html} />
+          <p class="mt-5 text-lg text-[var(--bao-gris)]">{d.entete_partis.chapeau}</p>
+        </header>
+        <div class="mt-12 grid lg:grid-cols-3 gap-4">
+          {
+            d.partis.map((p) => (
+              <article class="carte" data-incline="6">
+                <h3 class="font-heading text-2xl text-heading">{p.titre}</h3>
+                <p class="mt-2 font-medium text-[var(--bao-vert)]">{p.promesse}</p>
+                <p class="realite-courte mt-3">{p.realite}</p>
+                <ul class="mt-4 space-y-2 text-[15px]">
+                  {p.preuves.map((x) => (
+                    <li>
+                      <b class="text-heading">{x.nom}</b> : {x.texte}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ COMMENT CA MARCHE ═══ -->
+    <section id="comment" class="scroll-mt-20 py-16 md:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <header class="max-w-3xl">
+          <p class="etiquette text-[var(--bao-or-fonce)]">Comment ça marche ?</p>
+          <h2 class="titre-section mt-3">En 4 étapes, <em>votre vie numérique change.</em></h2>
+        </header>
+        <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 etapes">
+          {
+            d.etapes.map((e, i) => (
+              <li>
+                <span class="etape-num" aria-hidden="true">{i + 1}</span>
+                <h3 class="font-heading text-xl mt-4 text-heading">{e.titre}</h3>
+                <p class="mt-2 text-[15px] leading-relaxed text-[var(--bao-gris)]">{e.texte}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <!-- ═══ REJOINDRE ═══ -->
+    <section id="rejoindre" class="scroll-mt-20 bande-verte py-16 md:py-24">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6">
+        <header class="text-center">
+          <p class="etiquette text-[var(--bao-or)] flex items-center justify-center gap-2">
+            <span class="point-vivant" aria-hidden="true"></span> Bêta fermée
+          </p>
+          <h2 class="titre-section mt-3 text-[var(--bao-ivoire)]">Rejoignez la révolution numérique <em>africaine.</em></h2>
+          <p class="mt-5 text-lg text-[#f6f1e7b3]">
+            Baobab prépare l'ouverture de sa bêta fermée au Cameroun. Soyez parmi les premiers à accéder à l'écosystème
+            numérique souverain de l'Afrique.
+          </p>
+        </header>
+
+        <div class="formulaire mt-10">
+          <div id="wlFormWrap">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <label class="champ"><span>Prénom *</span><input id="wlPrenom" type="text" placeholder="Votre prénom" autocomplete="given-name" /></label>
+              <label class="champ"><span>Nom *</span><input id="wlNom" type="text" placeholder="Votre nom" autocomplete="family-name" /></label>
+              <label class="champ">
+                <span>Pays *</span>
+                <select id="wlCountry" autocomplete="country">
+                  <option value="">— Sélectionnez —</option>
+                  {
+                    pays.map(([groupe, liste]) => (
+                      <optgroup label={groupe}>
+                        {liste.map(([v, n]) => (
+                          <option value={v}>{n}</option>
+                        ))}
+                      </optgroup>
+                    ))
+                  }
+                </select>
+              </label>
+              <label class="champ">
+                <span>Ville *</span>
+                <select id="wlVille"><option value="">— Sélectionnez votre pays d'abord —</option></select>
+              </label>
+              <label class="champ">
+                <span>Téléphone *</span>
+                <span class="flex">
+                  <span class="indicatif" id="wlDialCode">+?</span>
+                  <input id="wlTel" type="tel" placeholder="Votre numéro" autocomplete="tel" class="rounded-l-none" />
+                </span>
+              </label>
+              <label class="champ"><span>Email</span><input id="wlEmail" type="email" placeholder="vous@exemple.com" autocomplete="email" /></label>
+            </div>
+            <fieldset class="mt-5">
+              <legend class="etiquette text-[var(--bao-gris)] mb-2">Profil *</legend>
+              <div class="flex flex-wrap gap-2">
+                {
+                  profilsForm.map(([v, n]) => (
+                    <label class="choix">
+                      <input type="radio" name="profil" value={v} />
+                      <span>{n}</span>
+                    </label>
+                  ))
+                }
+              </div>
+            </fieldset>
+            <p id="wlError" class="erreur" role="alert" hidden></p>
+            <button class="btn-primary w-full mt-6" id="wlSubmit" type="button">
+              <span id="wlSubmitText">Rejoindre la liste d'attente</span>
+            </button>
+            <p class="mt-4 text-xs text-center text-[var(--bao-gris)]">
+              Vos coordonnées servent uniquement à vous prévenir de l'ouverture · Jamais revendues ·
+              <a href="/confidentialite.html" class="underline">Confidentialité</a>
+            </p>
+          </div>
+          <div id="wlSuccess" class="text-center py-6" hidden>
+            <p class="font-heading text-3xl text-heading">Vous êtes sur la liste !</p>
+            <p class="mt-3 text-[var(--bao-gris)]">
+              Nous vous contacterons en priorité dès l'ouverture de la beta au Cameroun.<br />Partagez Baobab autour de vous
+              pour accélérer votre accès.
+            </p>
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+              <button class="btn-primary" id="shareWA" type="button">Partager sur WhatsApp</button>
+              <button class="btn-secondary" id="copyLink" type="button"><span id="copyTxt">Copier le lien</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<!-- arbre anime du site actuel (assets/baobab-tree.js + assets/baobab-mark.png, le vrai logo) -->
+<script is:inline src="/assets/baobab-tree.js" defer></script>
+
+<script is:inline>
+  // Effet « Apple » : inclinaison 3D sous la souris + apparition au defilement.
+  // Rien ne bouge si l'utilisateur a demande moins d'animations.
+  (function () {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // apparition au defilement (le contenu reste visible sans JavaScript)
+    const cibles = document.querySelectorAll(
+      '.bao section header, .bao .carte, .bao .univers, .bao .pilier, .bao .trio figure, .bao .rm-cadre, .bao .formulaire, .bao .etapes li'
+    );
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-revele');
+      const io = new IntersectionObserver(
+        (entrees) =>
+          entrees.forEach((e) => {
+            if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); }
+          }),
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      cibles.forEach((el) => {
+        const freres = el.parentElement ? [...el.parentElement.children] : [];
+        el.style.setProperty('--rang', String(Math.min(freres.indexOf(el), 6)));
+        el.classList.add('revele');
+        io.observe(el);
+      });
+    }
+    // inclinaison 3D : seulement avec une vraie souris
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    document.querySelectorAll('.bao [data-incline]').forEach((el) => {
+      const max = +el.dataset.incline || 6;
+      const repos = getComputedStyle(el).transform;
+      const base = repos && repos !== 'none' ? repos + ' ' : '';
+      // la scene du hero et le trio donnent deja la perspective : ne pas la doubler
+      const dansScene = !!el.closest('.scene, .trio');
+      const avant = dansScene ? '' : 'perspective(1000px) ';
+      const lift = dansScene ? '' : ' translateZ(6px)';
+      el.addEventListener('pointermove', (ev) => {
+        const r = el.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width - 0.5;
+        const y = (ev.clientY - r.top) / r.height - 0.5;
+        el.classList.add('incline-active');
+        el.style.transition = 'transform .15s ease-out, box-shadow .5s ease';
+        el.style.transform = `${avant}${base}rotateY(${(x * max).toFixed(2)}deg) rotateX(${(-y * max).toFixed(2)}deg)${lift}`;
+        el.style.setProperty('--lx', `${(x + 0.5) * 100}%`);
+        el.style.setProperty('--ly', `${(y + 0.5) * 100}%`);
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('incline-active');
+        el.style.transition = '';
+        el.style.transform = '';
+      });
+    });
+  })();
+</script>
+
+<script is:inline>
+  // Liste d'attente : meme API et meme charge utile que le site actuel (assets/js/page2.js).
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const CITIES = {
+      CM: ['Yaoundé', 'Douala', 'Bafoussam', 'Garoua', 'Bamenda', 'Maroua', 'Ngaoundéré', 'Bertoua', 'Ebolowa', 'Kribi', 'Autre'],
+      GA: ['Libreville', 'Port-Gentil', 'Franceville', 'Oyem', 'Autre'],
+      CG: ['Brazzaville', 'Pointe-Noire', 'Dolisie', 'Autre'],
+      CD: ['Kinshasa', 'Lubumbashi', 'Goma', 'Mbuji-Mayi', 'Kisangani', 'Autre'],
+      CF: ['Bangui', 'Autre'],
+      TD: ["N'Djamena", 'Moundou', 'Sarh', 'Autre'],
+      GQ: ['Malabo', 'Bata', 'Autre'],
+      NG: ['Lagos', 'Abuja', 'Kano', 'Ibadan', 'Port Harcourt', 'Autre'],
+      SN: ['Dakar', 'Thiès', 'Saint-Louis', 'Autre'],
+      CI: ['Abidjan', 'Bouaké', 'Korhogo', 'Autre'],
+      GH: ['Accra', 'Kumasi', 'Tamale', 'Autre'],
+      BJ: ['Cotonou', 'Porto-Novo', 'Parakou', 'Autre'],
+      BF: ['Ouagadougou', 'Bobo-Dioulasso', 'Autre'],
+      ML: ['Bamako', 'Sikasso', 'Autre'],
+      KE: ['Nairobi', 'Mombasa', 'Kisumu', 'Autre'],
+      TZ: ['Dar es Salaam', 'Dodoma', 'Arusha', 'Autre'],
+      UG: ['Kampala', 'Gulu', 'Autre'],
+      RW: ['Kigali', 'Autre'],
+      ET: ['Addis-Abeba', 'Autre'],
+      MA: ['Casablanca', 'Rabat', 'Marrakech', 'Fès', 'Autre'],
+      DZ: ['Alger', 'Oran', 'Constantine', 'Autre'],
+      TN: ['Tunis', 'Sfax', 'Sousse', 'Autre'],
+      EG: ['Le Caire', 'Alexandrie', 'Autre'],
+      ZA: ['Johannesburg', 'Le Cap', 'Durban', 'Pretoria', 'Autre'],
+      AO: ['Luanda', 'Huambo', 'Autre'],
+      MZ: ['Maputo', 'Beira', 'Autre'],
+      FR: ['Paris', 'Lyon', 'Marseille', 'Bordeaux', 'Autre'],
+      BE: ['Bruxelles', 'Liège', 'Anvers', 'Autre'],
+      CA: ['Montréal', 'Toronto', 'Vancouver', 'Ottawa', 'Autre'],
+      US: ['New York', 'Los Angeles', 'Washington DC', 'Atlanta', 'Houston', 'Autre'],
+      GB: ['Londres', 'Manchester', 'Birmingham', 'Autre'],
+      DE: ['Berlin', 'Munich', 'Francfort', 'Autre'],
+      OTHER: ['Autre'],
+    };
+    const pays = $('wlCountry'), ville = $('wlVille'), tel = $('wlTel'), err = $('wlError');
+    const btn = $('wlSubmit'), btnTxt = $('wlSubmitText');
+    if (!pays || !btn) return;
+    let indicatif = '';
+    pays.addEventListener('change', function () {
+      const [code, dial = '+?'] = this.value.split('|');
+      indicatif = dial;
+      $('wlDialCode').textContent = dial;
+      ville.innerHTML = '<option value="">— Sélectionnez votre ville —</option>';
+      (CITIES[code] || CITIES.OTHER).forEach((c) => ville.add(new Option(c, c)));
+    });
+    tel.addEventListener('input', () => { tel.value = tel.value.replace(/\D/g, '').slice(0, 15); });
+    const erreur = (m, champ) => { err.textContent = m; err.hidden = false; if (champ) champ.focus(); return false; };
+    function valider() {
+      err.hidden = true;
+      if (!$('wlPrenom').value.trim()) return erreur('Le prénom est requis.', $('wlPrenom'));
+      if (!$('wlNom').value.trim()) return erreur('Le nom est requis.', $('wlNom'));
+      if (!pays.value) return erreur('Veuillez sélectionner votre pays.', pays);
+      if (tel.value.trim().length < 6) return erreur('Entrez un numéro de téléphone valide.', tel);
+      if (!ville.value) return erreur('Veuillez sélectionner votre ville.', ville);
+      if (!document.querySelector('input[name="profil"]:checked')) return erreur('Veuillez sélectionner votre profil.');
+      return true;
+    }
+    btn.addEventListener('click', async () => {
+      if (!valider()) return;
+      btn.disabled = true; btnTxt.textContent = 'Envoi…';
+      const charge = {
+        prenom: $('wlPrenom').value.trim(),
+        nom: $('wlNom').value.trim(),
+        pays: pays.value.split('|')[0],
+        telephone: indicatif + tel.value.trim(),
+        email: $('wlEmail').value.trim() || null,
+        ville: ville.value,
+        profil: document.querySelector('input[name="profil"]:checked').value,
+        source: 'landing_v6',
+        ts: new Date().toISOString(),
+      };
+      const remettre = () => { btn.disabled = false; btnTxt.textContent = "Rejoindre la liste d'attente"; };
+      try {
+        const ctl = new AbortController();
+        const delai = setTimeout(() => ctl.abort(), 12000);
+        const res = await fetch('https://api.baobabsuper.app/api/v1/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(charge),
+          signal: ctl.signal,
+        });
+        clearTimeout(delai);
+        const data = await res.json();
+        if (!data.success) {
+          remettre();
+          erreur(data.retry_after ? `${data.message} Réessayez dans ${data.retry_after} s.` : data.message || 'Inscription refusée. Vérifiez vos informations.');
+          return;
+        }
+        $('wlFormWrap').hidden = true;
+        $('wlSuccess').hidden = false;
+      } catch (e) {
+        remettre();
+        erreur('Erreur réseau. Vérifiez votre connexion et réessayez.');
+      }
+    });
+    $('shareWA').addEventListener('click', () => {
+      const msg = encodeURIComponent("Je viens de rejoindre la liste d'attente de Baobab 🌳 — l'app qui remplace WhatsApp, MoMo et Jumia en une seule. Bêta fermée au Cameroun. Rejoins-nous : https://baobabsuper.app");
+      window.open('https://wa.me/?text=' + msg, '_blank');
+    });
+    $('copyLink').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText('https://baobabsuper.app'); $('copyTxt').textContent = 'Lien copié !'; }
+      catch (e) { $('copyTxt').textContent = 'https://baobabsuper.app'; }
+    });
+  })();
+</script>
+
+<style is:global>
+  .bao .etiquette {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .bao .titre-hero {
+    font-family: var(--aw-font-heading);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 6.2vw, 4.9rem);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    color: var(--bao-encre);
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 144;
+  }
+  .bao .titre-hero em,
+  .bao .titre-section em {
+    font-style: italic;
+    color: var(--bao-vert);
+  }
+  .bao .bande-verte .titre-section {
+    color: var(--bao-ivoire);
+  }
+  .bao .bande-verte .titre-section em {
+    color: var(--bao-or);
+  }
+  .bao .titre-section {
+    font-family: var(--aw-font-heading);
+    font-weight: 400;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: var(--bao-encre);
+    text-wrap: balance;
+  }
+  .bao .bande-verte {
+    background: var(--bao-vert);
+    color: var(--bao-ivoire);
+  }
+
+  /* logo anime : carre papier flottant (repris de site1.css, .hero-logo-wrap) */
+  .bao .hero-logo-wrap {
+    position: relative;
+    display: block;
+    width: fit-content;
+    margin: 2.2rem auto 0.4rem;
+    padding: 1.1rem 1.05rem 0.9rem;
+    background: linear-gradient(155deg, #fbf7ee 0%, #f4ecdb 100%);
+    border-radius: 12px;
+    box-shadow:
+      0 1px 1px rgba(26, 25, 21, 0.05),
+      0 6px 10px rgba(15, 76, 63, 0.08),
+      0 20px 38px rgba(15, 76, 63, 0.14),
+      inset 0 0 0 1px rgba(15, 76, 63, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transform-origin: center;
+    animation: heroPaperFloat 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    isolation: isolate;
+  }
+  .bao .hero-logo-wrap::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch' seed='3'/><feColorMatrix values='0 0 0 0 .42  0 0 0 0 .36  0 0 0 0 .28  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
+    border-radius: inherit;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    opacity: 0.85;
+    z-index: 0;
+  }
+  .bao .hero-logo-wrap::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, transparent 50%, rgba(15, 76, 63, 0.07) 50%, rgba(15, 76, 63, 0.12) 100%);
+    border-radius: 0 12px 0 6px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .bao .hero-logo-shadow {
+    position: absolute;
+    bottom: -14px;
+    left: 10%;
+    right: 10%;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(15, 76, 63, 0.18), transparent 70%);
+    filter: blur(10px);
+    z-index: -1;
+    animation: heroPaperShadow 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  }
+  .bao .hero-tree {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: clamp(170px, 22vw, 240px);
+    height: auto;
+    aspect-ratio: 544 / 520;
+    border-radius: 14px;
+    box-shadow: 0 0 0 1px rgba(15, 76, 63, 0.1);
+    transform-origin: center center;
+    will-change: transform;
+  }
+  @keyframes heroPaperFloat {
+    0%, 100% { transform: translateY(0) rotate(-1.6deg); }
+    35% { transform: translateY(-10px) rotate(-0.4deg); }
+    70% { transform: translateY(-5px) rotate(-2.2deg); }
+  }
+  @keyframes heroPaperShadow {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    35% { transform: scale(0.85); opacity: 0.5; }
+    70% { transform: scale(0.9); opacity: 0.55; }
+  }
+
+  /* expansion : en-tete et cadre de la section reprise */
+  #roadmap .rm-cadre {
+    background: #fff;
+    border: 1px solid var(--bao-lin);
+    border-radius: 1.25rem;
+    padding: clamp(1rem, 3vw, 2rem);
+  }
+
+  /* hero */
+  .bao .hero-fond {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 70% at 85% 40%, #0f4c3f14, transparent 70%),
+      radial-gradient(30% 30% at 80% 20%, #d9a42622, transparent 70%);
+  }
+  .bao .point-vivant {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #0f7a4a;
+    box-shadow: 0 0 0 0 #0f7a4a66;
+    animation: bao-pouls 2.4s infinite;
+  }
+  @keyframes bao-pouls {
+    70% { box-shadow: 0 0 0 9px #0f7a4a00; }
+    100% { box-shadow: 0 0 0 0 #0f7a4a00; }
+  }
+  .bao .anneau {
+    position: absolute;
+    inset: -12% -22%;
+    border-radius: 50%;
+    border: 1px solid #d9a42655;
+    background: radial-gradient(closest-side, #0f4c3f1f, transparent);
+  }
+  /* ═══ effet « Apple » : perspective, epaisseur, reflet, ombres en couches ═══ */
+  .bao .telephone {
+    position: relative;
+    border-radius: 2.6rem;
+    padding: 7px;
+    background: linear-gradient(145deg, #2b2a24, #0d0c0a 60%);
+    /* epaisseur du boitier (tranche) + ombre portee douce en deux couches */
+    box-shadow:
+      inset 0 0 0 1px #3a3830,
+      1px 1px 0 #26251f,
+      2px 2px 0 #201f1a,
+      3px 3px 0 #1a1915,
+      4px 4px 0 #141310,
+      30px 50px 70px -25px rgba(15, 76, 63, 0.5),
+      0 90px 120px -50px rgba(10, 30, 25, 0.45);
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.6s ease;
+    will-change: transform;
+  }
+  .bao .telephone img {
+    border-radius: 2.15rem;
+  }
+  /* reflet qui suit l'inclinaison */
+  .bao .telephone::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 70% at var(--lx, 25%) var(--ly, 8%), rgba(255, 255, 255, 0.22), transparent 45%),
+      linear-gradient(115deg, rgba(255, 255, 255, 0.08), transparent 30%, transparent 75%, rgba(255, 255, 255, 0.05));
+    mix-blend-mode: screen;
+  }
+  /* hero : pose de repos en trois quarts, flottement lent, ombre au sol */
+  .bao .scene {
+    perspective: 1400px;
+    animation: bao-flotte 8s ease-in-out infinite;
+  }
+  .bao .telephone-hero {
+    transform: rotateY(-16deg) rotateX(7deg) rotateZ(1.2deg);
+  }
+  .bao .scene::after {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 1.2rem;
+    height: 34px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(15, 76, 63, 0.38), transparent);
+    filter: blur(14px);
+    z-index: -1;
+    animation: bao-sol 8s ease-in-out infinite;
+  }
+  @keyframes bao-flotte { 50% { transform: translateY(-14px); } }
+  @keyframes bao-sol { 50% { transform: scale(0.86); opacity: 0.7; } }
+
+  /* trio de produits : eventail en perspective, celui du milieu en avant */
+  .bao .trio { perspective: 1600px; }
+  .bao .telephone-petit {
+    max-width: 260px;
+    margin: 0 auto;
+    box-shadow:
+      inset 0 0 0 1px #3a3830,
+      1px 1px 0 #26251f,
+      2px 2px 0 #201f1a,
+      3px 3px 0 #1a1915,
+      0 40px 70px -25px rgba(0, 0, 0, 0.6),
+      0 80px 110px -50px rgba(0, 0, 0, 0.5);
+  }
+  @media (min-width: 640px) {
+    .bao .trio figure:nth-child(1) .telephone-petit { transform: rotateY(24deg) translateZ(-30px) scale(0.94); }
+    .bao .trio figure:nth-child(2) .telephone-petit { transform: translateZ(40px) scale(1.06); }
+    .bao .trio figure:nth-child(3) .telephone-petit { transform: rotateY(-24deg) translateZ(-30px) scale(0.94); }
+    .bao .trio figure:nth-child(2) { z-index: 1; }
+  }
+
+  /* cartes en relief : ombres en couches, inclinaison sous la souris */
+  .bao .carte,
+  .bao .univers,
+  .bao .rm-cadre,
+  .bao .piliers {
+    box-shadow:
+      0 1px 2px rgba(26, 25, 21, 0.04),
+      0 10px 24px -10px rgba(15, 76, 63, 0.14),
+      0 28px 56px -28px rgba(15, 76, 63, 0.2);
+  }
+  .bao [data-incline] {
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
+  }
+  .bao .carte.incline-active,
+  .bao .univers.incline-active {
+    box-shadow:
+      0 2px 4px rgba(26, 25, 21, 0.05),
+      0 22px 40px -14px rgba(15, 76, 63, 0.24),
+      0 50px 90px -40px rgba(15, 76, 63, 0.32);
+  }
+  .bao .formulaire {
+    box-shadow:
+      0 2px 4px rgba(0, 0, 0, 0.08),
+      0 30px 60px -20px rgba(0, 0, 0, 0.45),
+      0 70px 120px -50px rgba(0, 0, 0, 0.5);
+  }
+
+  /* apparition au defilement : montee douce, legere mise a l'echelle */
+  .js-revele .bao .revele {
+    opacity: 0;
+    translate: 0 34px;
+    scale: 0.97;
+    transition: opacity 0.9s ease, translate 1s cubic-bezier(0.2, 0.7, 0.2, 1), scale 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--rang, 0) * 80ms);
+  }
+  .js-revele .bao .revele.vu {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  /* piliers : la realite -> noeud d'or -> la reponse */
+  .bao .piliers {
+    display: grid;
+    gap: 1px;
+    background: var(--bao-lin);
+    border: 1px solid var(--bao-lin);
+    border-radius: 1.25rem;
+    overflow: hidden;
+  }
+  .bao .pilier {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: var(--bao-papier);
+    position: relative;
+  }
+  @media (min-width: 768px) {
+    .bao .pilier { grid-template-columns: 1fr 0 1.25fr; }
+  }
+  .bao .pilier-realite {
+    background: var(--bao-lin);
+    padding: 1.5rem 1.75rem;
+    color: #4a493f;
+  }
+  .bao .pilier-realite .etiquette { color: var(--bao-gris); }
+  .bao .pilier-realite p {
+    margin-top: 0.6rem;
+    font-family: var(--aw-font-serif);
+    font-style: italic;
+    font-size: 1.12rem;
+    line-height: 1.5;
+  }
+  .bao .pilier-noeud {
+    position: relative;
+    height: 0;
+  }
+  .bao .pilier-noeud::after {
+    content: '';
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bao-or);
+    box-shadow: 0 0 0 5px var(--bao-papier);
+    left: 1.75rem;
+    top: -8px;
+    z-index: 1;
+  }
+  @media (min-width: 768px) {
+    .bao .pilier-noeud { height: auto; }
+    .bao .pilier-noeud::after { left: -8px; top: 50%; margin-top: -8px; }
+  }
+  .bao .pilier-reponse { padding: 1.5rem 1.75rem 1.5rem 2.25rem; }
+  .bao .pilier-reponse h3 {
+    font-family: var(--aw-font-heading);
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin-top: 0.4rem;
+    color: var(--bao-encre);
+  }
+  .bao details summary { cursor: pointer; list-style: none; }
+  .bao details summary::-webkit-details-marker { display: none; }
+  .bao .pilier-reponse summary {
+    margin-top: 0.5rem;
+    color: var(--bao-encre);
+    font-size: 1rem;
+  }
+  .bao .pilier-reponse summary::after {
+    content: '  Lire la suite';
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bao-vert);
+    white-space: nowrap;
+  }
+  .bao .pilier-reponse details[open] summary::after { content: '  Réduire'; }
+  .bao .pilier-reponse details > p {
+    margin-top: 0.5rem;
+    color: #4a493f;
+    line-height: 1.6;
+  }
+  .bao .puce {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--bao-lin);
+    background: #fff;
+    color: var(--bao-gris);
+  }
+
+  /* cartes */
+  .bao .carte {
+    background: #fff;
+    border: 1px solid var(--bao-lin);
+    border-radius: 1.1rem;
+    padding: 1.4rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .bao .realite-courte {
+    font-family: var(--aw-font-serif);
+    font-style: italic;
+    color: var(--bao-gris);
+    border-left: 2px solid var(--bao-or);
+    padding-left: 0.75rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+  .bao .lien-carte {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-weight: 600;
+    color: var(--bao-vert);
+    font-size: 0.92rem;
+  }
+  .bao .lien-carte:hover { text-decoration: underline; }
+
+  /* univers de modules : lisere de couleur par univers */
+  .bao .univers {
+    background: #fff;
+    border: 1px solid var(--bao-lin);
+    border-top: 4px solid var(--lisere);
+    border-radius: 1rem;
+    padding: 1.3rem 1.4rem;
+  }
+  .bao .puce-module { border-color: color-mix(in srgb, var(--lisere) 25%, white); color: var(--bao-encre); }
+  .bao .voir-plus {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono), monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lisere);
+  }
+  .bao .voir-plus::after { content: ' ↓'; }
+  .bao .univers[open] .voir-plus::after { content: ' ↑'; }
+
+  /* mesh */
+  .bao .mesh-point {
+    flex: none;
+    width: 12px;
+    height: 12px;
+    margin-top: 0.4rem;
+    border-radius: 50%;
+    background: var(--bao-or);
+    box-shadow: 0 0 0 4px #d9a42633;
+  }
+  .bao .maillage .coeur { animation: bao-coeur 3s ease-in-out infinite; transform-origin: 200px 200px; }
+  @keyframes bao-coeur { 50% { transform: scale(1.35); opacity: 0.8; } }
+
+  /* etapes */
+  .bao .etape-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 1px solid var(--bao-or);
+    font-family: var(--aw-font-heading);
+    font-size: 1.25rem;
+    color: var(--bao-or-fonce);
+  }
+
+  /* formulaire */
+  .bao .formulaire {
+    background: var(--bao-papier);
+    color: var(--bao-encre);
+    border-radius: 1.4rem;
+    padding: 1.75rem;
+    box-shadow: 0 30px 70px -30px #000c;
+  }
+  .bao .champ > span:first-child {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .bao .champ input,
+  .bao .champ select {
+    width: 100%;
+    border: 1px solid #d4ccb8;
+    border-radius: 0.7rem;
+    padding: 0.7rem 0.85rem;
+    background: #fff;
+    font-size: 1rem;
+  }
+  .bao .champ input:focus,
+  .bao .champ select:focus,
+  .bao .choix input:focus-visible + span { outline: 2px solid var(--bao-vert); outline-offset: 2px; }
+  .bao .indicatif {
+    display: grid;
+    place-items: center;
+    padding: 0 0.8rem;
+    border: 1px solid #d4ccb8;
+    border-right: 0;
+    border-radius: 0.7rem 0 0 0.7rem;
+    background: var(--bao-lin);
+    font-family: var(--font-mono), monospace;
+    font-size: 0.85rem;
+  }
+  .bao .choix { position: relative; }
+  .bao .choix input { position: absolute; opacity: 0; }
+  .bao .choix span {
+    display: inline-block;
+    padding: 0.5rem 0.95rem;
+    border-radius: 999px;
+    border: 1px solid #d4ccb8;
+    background: #fff;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .bao .choix input:checked + span { background: var(--bao-vert); border-color: var(--bao-vert); color: var(--bao-ivoire); }
+  .bao .erreur {
+    margin-top: 1rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 0.7rem;
+    background: #c2410c14;
+    color: #9a3412;
+    font-size: 0.92rem;
+  }
+  .bao a:focus-visible,
+  .bao button:focus-visible,
+  .bao summary:focus-visible { outline: 2px solid var(--bao-or); outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bao .point-vivant,
+    .bao .hero-logo-wrap,
+    .bao .hero-logo-shadow,
+    .bao .scene,
+    .bao .scene::after,
+    .bao .maillage .coeur { animation: none; }
+    .bao .carte { transition: none; }
+  }
+</style>

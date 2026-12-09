@@ -1,0 +1,70 @@
+site:
+  name: Baobab
+  site: 'https://baobabsuper.app'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata
+metadata:
+  title:
+    default: "Baobab — L'application qui fait tout"
+    template: '%s — Baobab'
+  description: "Paiements, identité, messagerie, commerce et IA en une seule application. L'écosystème numérique souverain de l'Afrique."
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: Baobab
+    images:
+      - url: '~/assets/images/og-baobab.jpg'
+        width: 1200
+        height: 630
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: fr
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false
+    postsPerPage: 8
+
+    post:
+      isEnabled: false
+      permalink: '/%slug%'
+      robots:
+        index: true
+
+    list:
+      isEnabled: false
+      pathname: 'blog'
+      robots:
+        index: true
+
+    category:
+      isEnabled: false
+      pathname: 'category'
+      robots:
+        index: true
+
+    tag:
+      isEnabled: false
+      pathname: 'tag'
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: false
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null
+
+ui:
+  theme: 'light:only'

@@ -1,0 +1,611 @@
+{
+ "piliers": [
+  {
+   "titre": "Identité numérique souveraine",
+   "realite": "Sans pièce d'identité reconnue, on n'ouvre ni compte ni ligne, on ne signe rien à distance. Beaucoup vivent encore sans.",
+   "reponse": "Un passeport numérique africain. KYC progressif en 6 niveaux — de l'anonymat (N0) à la confiance premium (N5) — accessible par USSD depuis un simple clavier. Biométrie 100 % locale : aucune donnée brute ne quitte jamais votre téléphone. Conçu pour être certifié par la PKI d'État et vérifiable hors ligne par QR code.",
+   "reponse_courte": "Un passeport numérique africain.",
+   "tags": [
+    "BAO EID",
+    "PKI CAMGOVCA",
+    "ZKP"
+   ]
+  },
+  {
+   "titre": "Confiance — le moteur de l'économie",
+   "realite": "On n'envoie pas d'argent à un vendeur qu'on n'a jamais vu. Faute de confiance, le commerce à distance reste petit.",
+   "reponse": "Un séquestre intégré à chaque paiement : les fonds sont bloqués jusqu'à confirmation de livraison. Bao Score comportemental (350–950) calculé en temps réel sur 5 dimensions. Médiation IA + humaine en cas de litige : le vendeur honnête est payé, l'acheteur est protégé.",
+   "reponse_courte": "Un séquestre intégré à chaque paiement : les fonds sont bloqués jusqu'à confirmation de livraison.",
+   "tags": [
+    "ESCROW",
+    "BAO SCORE",
+    "MÉDIATION IA"
+   ]
+  },
+  {
+   "titre": "Échanges unifiés",
+   "realite": "Une application pour discuter, une pour payer, une pour vendre : autant de comptes et de forfaits, sur un téléphone à la mémoire comptée.",
+   "reponse": "Messagerie E2EE, appels, mail, drive, visioconférence, live shopping, réseau social, marketplace B2C/B2B/C2M, suite bureautique. WhatsApp, Jumia, YouTube, Office — fusionnés en une seule interface souveraine légère.",
+   "reponse_courte": "Messagerie E2EE, appels, mail, drive, visioconférence, live shopping, réseau social, marketplace B2C/B2B/C2M, suite bureautique.",
+   "tags": [
+    "BAO MESSENGER",
+    "BAO MARCHÉ",
+    "BAO WORKSPACE"
+   ]
+  },
+  {
+   "titre": "Souveraineté — l'infrastructure d'État",
+   "realite": "Les données des citoyens et des États africains sont le plus souvent gardées hors du continent, sous d'autres lois.",
+   "reponse": "Trois niveaux de protection des données : les plus sensibles — biométrie, clés privées — ne quittent jamais votre téléphone · les données sensibles — identité, transactions — restent dans le pays, ou tout au moins sur le continent · les autres circulent à travers des tunnels sécurisés. Agrégées et anonymisées, elles peuvent enrichir nos modèles d'intelligence artificielle. PPP zéro CAPEX pour l'État — 38 ministères connectés, paiement des impôts, actes civils, casier judiciaire, concours nationaux. L'État perçoit 30 à 50 % des revenus générés. 520 milliards FCFA d'économies à l'An 5.",
+   "reponse_courte": "Trois niveaux de protection des données : les plus sensibles — biométrie, clés privées — ne quittent jamais votre téléphone · les données sensibles — identité, transactions — restent dans le pays, ou tout au moins sur le continent · les autres circulent à travers des tunnels sécurisés.",
+   "tags": [
+    "BAO EGOV",
+    "PPP",
+    "ANTIC"
+   ]
+  },
+  {
+   "titre": "Technologie financière — bancarisation universelle",
+   "realite": "La banque est loin et chère. La tontine et le mobile money font le travail, mais ne se parlent pas.",
+   "reponse": "Wallet multi-devises (XAF, XOF, NGN, USD, EUR), paiements biométriques Face/Touch/Voice to Pay, microcrédit adossé au Bao Score, tontines numériques, micro-assurance, paiement fractionné, accès à la bourse.",
+   "reponse_courte": "Wallet multi-devises (XAF, XOF, NGN, USD, EUR), paiements biométriques Face/Touch/Voice to Pay, microcrédit adossé au Bao Score, tontines numériques, micro-assurance, paiement fractionné, accès à la bourse.",
+   "tags": [
+    "BAO PAY",
+    "BAO EBANK"
+   ]
+  },
+  {
+   "titre": "Continuité — résilience totale",
+   "realite": "Le réseau tombe, l'électricité aussi. Un service qui s'arrête avec eux n'est pas un service.",
+   "reponse": "5 couches de connectivité en cascade : BLE 5.0 · WiFi Direct · LoRa · TVWS · Cloud souverain. Paiements offline signés Ed25519 jusqu'à 25 000 XAF. Alerte SOS propagée de nœud en nœud. Pas de réseau ? Baobab continue de fonctionner, même en pleine brousse.",
+   "reponse_courte": "5 couches de connectivité en cascade : BLE 5.0 · WiFi Direct · LoRa · TVWS · Cloud souverain.",
+   "tags": [
+    "BAO MESH",
+    "OFFLINE FIRST",
+    "5 COUCHES"
+   ]
+  },
+  {
+   "titre": "Intelligence artificielle & inclusion",
+   "realite": "L'IA parle anglais et suppose une connexion. Ici, on parle fulfulde, ewondo, pidgin, haoussa, et le réseau manque.",
+   "reponse": "Mama Karo IA parle Fulfulde, Ewondo, Pidgin, Haoussa — hors ligne, sur votre téléphone. Project NOMAD déploie des SLM locaux dans les kiosques ruraux sans internet (Orange Pi 5+, Gemma 2B, Phi-3 Mini). Bao Talent AI : 9 agents spécialisés pour les PME (comptabilité OHADA, fiscalité, RH, logistique…). Bao Agent Studio : créez votre propre assistant sans écrire une ligne de code. Aucun utilisateur laissé pour compte.",
+   "reponse_courte": "Mama Karo IA parle Fulfulde, Ewondo, Pidgin, Haoussa — hors ligne, sur votre téléphone.",
+   "tags": [
+    "MAMA KARO IA",
+    "PROJECT NOMAD",
+    "BAO TALENT AI",
+    "SLM LOCAL"
+   ]
+  },
+  {
+   "titre": "Intégration africaine — la ZLECAF en action",
+   "realite": "Vendre au pays voisin coûte souvent plus cher que vendre à un autre continent : devises, douanes, paiements.",
+   "reponse": "Baobab opérationnalise concrètement la ZLECAF (Zone de Libre-Échange Continentale Africaine) et le PAPSS (Pan-African Payment & Settlement System) — non comme des slogans politiques, mais comme des rails techniques. Marketplaces B2B et C2M interconnectés sur les 54 États · paiements transfrontaliers PAPSS en monnaies locales, sans dollar intermédiaire · certificats d'origine numériques pour passer les douanes en un scan · Bao PAPS pour les ports d'Afrique centrale, de l'Ouest et de l'Est. Bao Bizz Center matche producteurs et acheteurs à l'échelle continentale. Une infrastructure qui fait circuler les biens, les capitaux et la valeur entre Africains — par et pour les Africains.",
+   "reponse_courte": "Baobab opérationnalise concrètement la ZLECAF (Zone de Libre-Échange Continentale Africaine) et le PAPSS (Pan-African Payment & Settlement System) — non comme des slogans politiques, mais comme des rails techniques.",
+   "tags": [
+    "ZLECAF",
+    "PAPSS",
+    "BAO PAPS",
+    "BAO MALL B2B",
+    "54 ÉTATS"
+   ]
+  }
+ ],
+ "portes": [
+  {
+   "pour": "Sur smartphone",
+   "nom": "Baobab, la super-application",
+   "realite": "Une application par besoin : autant de comptes, de mots de passe et de forfaits, sur un téléphone à la mémoire comptée.",
+   "reponse": "87 modules dans une seule application légère, avec une seule identité.",
+   "lien": {
+    "href": "#modules",
+    "texte": "Voir les modules"
+   }
+  },
+  {
+   "pour": "Sur un téléphone à touches",
+   "nom": "USSD",
+   "realite": "Beaucoup n'ont pas de smartphone, ou pas de forfait internet ce jour-là.",
+   "reponse": "Les services essentiels s'ouvrent par un code composé au clavier, sans internet ni application.",
+   "lien": null
+  },
+  {
+   "pour": "À la voix",
+   "nom": "Serveur vocal et mode vocal",
+   "realite": "Tout le monde ne lit pas, et un écran ne sert à rien à qui ne le voit pas.",
+   "reponse": "On écoute, on répond, et Mama Karo guide dans sa langue. Sept tapes régulières sur l'écran d'accueil lancent le mode vocal : un geste qu'on fait sans voir.",
+   "lien": null
+  },
+  {
+   "pour": "Sans réseau",
+   "nom": "Bao Mesh",
+   "realite": "Le réseau tombe, l'électricité aussi, et des zones entières ne sont pas couvertes.",
+   "reponse": "Les téléphones se relaient de proche en proche : messages, alertes et petits paiements passent quand même.",
+   "lien": {
+    "href": "#mesh",
+    "texte": "Comprendre Bao Mesh"
+   }
+  },
+  {
+   "pour": "Au village",
+   "nom": "Project NOMAD",
+   "realite": "Loin des villes, il n'y a ni fibre ni centre de données.",
+   "reponse": "Un point Baobab local, sur un mini-ordinateur sobre en énergie, fait tourner l'IA et les services sur place, sans internet.",
+   "lien": null
+  },
+  {
+   "pour": "Sur ordinateur",
+   "nom": "Bao Desktop · Bao OS",
+   "realite": "Au bureau, les postes dépendent de systèmes sous licence étrangère, coûteux à tenir à jour.",
+   "reponse": "Bao OS, un système libre pour le poste de travail, et Bao Desktop qui relie l'ordinateur au téléphone : on ouvre sa session en scannant un code.",
+   "lien": null
+  },
+  {
+   "pour": "Pour les entreprises et les administrations",
+   "nom": "Bao Performance",
+   "realite": "La gestion tient sur papier et tableur. Les suites étrangères se paient en devises et ignorent la comptabilité OHADA.",
+   "reponse": "Messagerie, documents, comptabilité SYSCOHADA, paie, facturation et stocks dans une même suite, pensée pour travailler hors connexion.",
+   "lien": {
+    "href": "/partners.html",
+    "texte": "Devenir partenaire"
+   }
+  },
+  {
+   "pour": "Pour travailler avec l'IA",
+   "nom": "Akhenaton AI",
+   "realite": "Les grands assistants d'IA se paient en devises, par carte internationale, et connaissent mal le droit, la presse et les marchés africains.",
+   "reponse": "Un seul accès à plusieurs modèles d'IA, avec des réponses appuyées sur des sources africaines. La même intelligence anime la recherche et les assistants de Baobab.",
+   "lien": null
+  }
+ ],
+ "profils": [
+  {
+   "pour": "Pour soi et pour les siens",
+   "nom": "Personnel",
+   "realite": "On veille sur ses proches à distance, et l'on ne veut pas tout montrer à tout le monde.",
+   "reponse": "Famille, entraide, discrétion et sécurité des proches, réglées une fois pour toute l'application.",
+   "lien": null
+  },
+  {
+   "pour": "Pour l'activité",
+   "nom": "Professionnel",
+   "realite": "Le commerçant répond à ses clients sur son numéro personnel, entre deux messages de famille.",
+   "reponse": "Clients, équipe et délégations, catalogue, statistiques et assistant d'accueil, séparés de la vie privée.",
+   "lien": null
+  },
+  {
+   "pour": "Pour celui qui sert les autres",
+   "nom": "VRP · Point relais",
+   "realite": "Bien des services passent par quelqu'un : l'agent du quartier, la boutique qui recharge, retire ou garde le colis.",
+   "reponse": "Le point relais sert un client à sa place, avec son accord : code QR, caisse, colis, agence.",
+   "lien": null
+  },
+  {
+   "pour": "Pour les personnalités",
+   "nom": "VIP",
+   "realite": "Artistes, sportifs et personnalités voient leur nom repris par de faux comptes.",
+   "reponse": "Un visage public et un visage privé, un cabinet qui filtre, une protection contre l'usurpation, une audience choisie.",
+   "lien": null
+  },
+  {
+   "pour": "Pour les institutions",
+   "nom": "Compte officiel",
+   "realite": "Une annonce officielle se perd parmi les rumeurs et les faux communiqués.",
+   "reponse": "Un sceau vérifié, une diffusion officielle qui atteint aussi le SMS et l'USSD, des représentants désignés.",
+   "lien": null
+  },
+  {
+   "pour": "Pour ceux à qui l'on confie de l'argent",
+   "nom": "Établissement financier",
+   "realite": "On ne confie son argent qu'à celui que l'on peut identifier et tenir pour responsable.",
+   "reponse": "Agrément affiché, conseiller nommé, conformité et preuves à chaque opération.",
+   "lien": null
+  }
+ ],
+ "entete_portes": {
+  "kicker": "L'écosystème",
+  "titre_html": "Huit portes d'entrée, <em>pour que personne ne reste dehors.</em>",
+  "chapeau": "Quel que soit l'appareil, le réseau, la langue ou le métier, il existe un chemin vers Baobab. Chacun part d'une réalité de terrain."
+ },
+ "entete_profils": {
+  "kicker": "Les profils",
+  "titre_html": "Six profils, <em>parce qu'on n'utilise pas Baobab de la même façon.</em>",
+  "chapeau": "Un parent, une commerçante, un agent de quartier, une artiste, une mairie et une banque n'attendent pas la même chose d'une même application. Chacun choisit son profil ; les modules s'y adaptent."
+ },
+ "entete_partis": {
+  "kicker": "Trois partis pris",
+  "titre_html": "La part belle à la créativité, aux échanges <em>et à la souveraineté numérique.</em>",
+  "chapeau": "Ce ne sont pas trois modules de plus : ce sont trois choix qui traversent tout l'écosystème."
+ },
+ "note_portes": "Ces accès sont en construction. La bêta fermée s'ouvrira d'abord au Cameroun. Qui construit Baobab ? · Devenir partenaire · Rejoindre l'équipe",
+ "entete_pourquoi": {
+  "kicker": "Pourquoi Baobab ?",
+  "titre": "Huit piliers.",
+  "titre_em": "Un écosystème complet.",
+  "chapeau": "Chaque fonctionnalité de Baobab répond à un besoin réel, une réalité africaine, une opportunité trop longtemps manquée. Pas un détail n'a été laissé au hasard."
+ },
+ "note_profils": "Les six profils se retrouvent dans chaque module, avec des fonctions propres à chacun. Un profil peut porter son mini-site : une vitrine publique, à son nom.",
+ "partis": [
+  {
+   "titre": "La créativité",
+   "promesse": "Créer, et en vivre.",
+   "realite": "Le continent crée une musique, des images, une mode et des logiciels que le monde entier regarde. Ceux qui créent en vivent rarement.",
+   "preuves": [
+    {
+     "nom": "Bao Studio · Bao Create",
+     "texte": "l'atelier des créateurs : préparer, planifier et publier."
+    },
+    {
+     "nom": "Bao Réels · Tube · Live · Musique",
+     "texte": "diffuser, du format court au direct."
+    },
+    {
+     "nom": "Bao Stars",
+     "texte": "le public soutient directement un créateur, par un cadeau ou un pourboire."
+    },
+    {
+     "nom": "Agent Studio · Bao Generator · Bao Sites",
+     "texte": "créer un assistant, une application ou un site sans écrire de code."
+    },
+    {
+     "nom": "Bao Skills",
+     "texte": "apprendre un métier, et transmettre le sien."
+    }
+   ]
+  },
+  {
+   "titre": "Les échanges",
+   "promesse": "Se parler, vendre, payer, d'un quartier à l'autre comme d'un pays à l'autre.",
+   "realite": "Les Africains commercent, s'écrivent et s'envoient de l'argent malgré les frontières, les devises et les frais.",
+   "preuves": [
+    {
+     "nom": "Bao Messenger · Call · Mail · Conférence",
+     "texte": "se parler, à deux ou à plusieurs."
+    },
+    {
+     "nom": "Marketplace · Mall · C2M · Live Shopping",
+     "texte": "vendre et acheter sans se connaître, grâce au séquestre."
+    },
+    {
+     "nom": "Bao Pay · Bao Wallet",
+     "texte": "payer et recevoir dans plusieurs monnaies."
+    },
+    {
+     "nom": "Bao Langue",
+     "texte": "se comprendre d'une langue à l'autre, à l'écrit comme à la voix."
+    },
+    {
+     "nom": "Bao Community",
+     "texte": "faire vivre l'association, la tontine, le village."
+    }
+   ]
+  },
+  {
+   "titre": "La souveraineté numérique",
+   "promesse": "Rester maître de son identité, de ses données et de ses outils.",
+   "realite": "Identité, données, paiements et logiciels dépendent encore de serveurs, de licences et de règles décidés ailleurs.",
+   "preuves": [
+    {
+     "nom": "Bao eID",
+     "texte": "une identité que son titulaire tient en main : il consent, il prouve, il révoque."
+    },
+    {
+     "nom": "Données sensibles",
+     "texte": "elles restent dans le pays, ou tout au moins sur le continent ; les autres circulent à travers des tunnels sécurisés."
+    },
+    {
+     "nom": "Mama Karo · Project NOMAD",
+     "texte": "une IA qui tourne sur place, dans les langues du pays, sans connexion."
+    },
+    {
+     "nom": "Bao Mesh",
+     "texte": "un réseau qui tient quand l'opérateur ou le courant s'arrête."
+    },
+    {
+     "nom": "Bao OS · Bao Desktop",
+     "texte": "un poste de travail sur un système libre."
+    }
+   ]
+  }
+ ],
+ "univers": [
+  {
+   "cle": "trust",
+   "nom": "Identité",
+   "modules": [
+    {
+     "nom": "Bao eID",
+     "parce": "Parce que sans pièce d'identité, on n'ouvre ni compte, ni ligne, ni dossier.",
+     "fonction": "Identité KYC N0→N5 · DID · Consentement · Preuves · Conformité"
+    },
+    {
+     "nom": "Bao Trust",
+     "parce": "Parce qu'on achète d'abord à celui dont on connaît la réputation.",
+     "fonction": "Réputation & Bao Score"
+    },
+    {
+     "nom": "Bao ePoBox",
+     "parce": "Parce que beaucoup de rues n'ont ni nom ni numéro.",
+     "fonction": "Adresse ePoBox certifiée"
+    },
+    {
+     "nom": "Bao Langue",
+     "parce": "Parce que beaucoup parlent une langue que les applications ignorent.",
+     "fonction": "Omnilangue vocale"
+    }
+   ]
+  },
+  {
+   "cle": "pay",
+   "nom": "Finance",
+   "modules": [
+    {
+     "nom": "Bao Pay",
+     "parce": "Parce que payer d'un opérateur à l'autre reste compliqué et cher.",
+     "fonction": "Paiement universel & QR"
+    },
+    {
+     "nom": "Bao Wallet",
+     "parce": "Parce qu'on vit, on commerce et on envoie de l'argent dans plusieurs monnaies.",
+     "fonction": "Portefeuille multi-devises"
+    },
+    {
+     "nom": "Bao Cartes",
+     "parce": "Parce que payer en ligne exige une carte que peu de gens obtiennent.",
+     "fonction": "Cartes BANGE · interchange"
+    },
+    {
+     "nom": "Bao eBank",
+     "parce": "Parce que l'agence est loin, et ses conditions hors de portée.",
+     "fonction": "Banque digitale BANGE"
+    },
+    {
+     "nom": "Bao Solde",
+     "parce": "Parce que l'argent est éparpillé entre espèces, mobile money et banque.",
+     "fonction": "Tableau de bord financier 360°"
+    },
+    {
+     "nom": "Bao BNPL",
+     "parce": "Parce qu'un téléphone ou un frigo se paie rarement en une fois.",
+     "fonction": "Paiement fractionné"
+    },
+    {
+     "nom": "Bao Assurance",
+     "parce": "Parce qu'une maladie ou un accident suffit à ruiner un foyer non assuré.",
+     "fonction": "Micro-assurance CIMA"
+    },
+    {
+     "nom": "Épargne & Crédit",
+     "parce": "Parce que la tontine est le premier crédit du continent, et elle tient encore sur un cahier.",
+     "fonction": "Épargne & micro-crédit Bao Score"
+    },
+    {
+     "nom": "Bourse",
+     "parce": "Parce que l'épargne locale finance trop peu les entreprises locales.",
+     "fonction": "Investissement & titres"
+    }
+   ]
+  },
+  {
+   "cle": "hub",
+   "nom": "Commerce",
+   "modules": [
+    {
+     "nom": "Bao Marketplace",
+     "parce": "Parce qu'on hésite à payer avant d'avoir vu la marchandise.",
+     "fonction": "Place de marché B2C"
+    },
+    {
+     "nom": "Bao Mall",
+     "parce": "Parce que la contrefaçon se vend au même étal que l'original.",
+     "fonction": "Boutiques officielles de marques"
+    },
+    {
+     "nom": "Bao C2M",
+     "parce": "Parce que chaque intermédiaire renchérit le prix du producteur.",
+     "fonction": "Du client au fabricant"
+    },
+    {
+     "nom": "Live Shopping",
+     "parce": "Parce qu'ici, on achète en voyant le produit et en parlant au vendeur.",
+     "fonction": "Vente en direct vidéo"
+    },
+    {
+     "nom": "Bao POS",
+     "parce": "Parce que la boutique tient encore ses comptes dans un cahier.",
+     "fonction": "Caisse marchand SYSCOHADA"
+    },
+    {
+     "nom": "Bao Logistic",
+     "parce": "Parce que livrer sans adresse se règle aujourd'hui en dix appels.",
+     "fonction": "Livraison & suivi GPS"
+    },
+    {
+     "nom": "Bao Life",
+     "parce": "Parce qu'un bon plombier ou une bonne nounou se trouve par le bouche-à-oreille.",
+     "fonction": "Services à la personne"
+    },
+    {
+     "nom": "Bao Ads",
+     "parce": "Parce que le petit commerce n'a pas de quoi s'offrir un panneau ou une radio.",
+     "fonction": "Régie publicitaire"
+    }
+   ]
+  },
+  {
+   "cle": "social",
+   "nom": "Social",
+   "modules": [
+    {
+     "nom": "Bao Instants",
+     "parce": "Parce que les nouvelles du jour se partagent d'abord en images.",
+     "fonction": "Stories éphémères"
+    },
+    {
+     "nom": "Bao Réels",
+     "parce": "Parce que les créateurs africains font l'audience, mais peu en vivent.",
+     "fonction": "Vidéos courtes"
+    },
+    {
+     "nom": "Bao Tube",
+     "parce": "Parce que le forfait internet coûte cher, et la vidéo le dévore.",
+     "fonction": "Vidéos longues & VOD"
+    },
+    {
+     "nom": "Bao Live",
+     "parce": "Parce que le culte, le match et le concert se vivent en direct, même de loin.",
+     "fonction": "Diffusion en direct"
+    },
+    {
+     "nom": "Bao Musique",
+     "parce": "Parce que la musique africaine s'écoute partout et rémunère mal ses artistes.",
+     "fonction": "Streaming audio"
+    },
+    {
+     "nom": "Bao IPTV",
+     "parce": "Parce que les chaînes locales ne sont pas toujours captées là où l'on vit.",
+     "fonction": "Chaînes & télévision"
+    },
+    {
+     "nom": "Bao Messenger",
+     "parce": "Parce que la famille, le quartier et les affaires passent déjà par la messagerie.",
+     "fonction": "Messagerie sociale"
+    },
+    {
+     "nom": "Bao Call",
+     "parce": "Parce qu'appeler coûte encore cher, surtout d'un pays à l'autre.",
+     "fonction": "Téléphone, lignes et appels"
+    },
+    {
+     "nom": "Bao Voice Mail",
+     "parce": "Parce qu'on préfère souvent parler qu'écrire.",
+     "fonction": "Messagerie vocale"
+    },
+    {
+     "nom": "Bao Entertainment",
+     "parce": "Parce que le billet s'achète encore à la porte, en espèces.",
+     "fonction": "Billetterie & jeux régulés"
+    },
+    {
+     "nom": "Bao Skills",
+     "parce": "Parce qu'un métier s'apprend souvent loin de toute école.",
+     "fonction": "Masterclasses & cours"
+    }
+   ]
+  },
+  {
+   "cle": "mgmt",
+   "nom": "Public",
+   "modules": [
+    {
+     "nom": "Bao SOS",
+     "parce": "Parce qu'en cas d'urgence, peu de gens connaissent le bon numéro.",
+     "fonction": "Alerte et numéros d’urgence"
+    },
+    {
+     "nom": "Bao eGov",
+     "parce": "Parce qu'un acte administratif coûte une journée de file et de transport.",
+     "fonction": "Services administratifs en ligne"
+    },
+    {
+     "nom": "Bao Citizen",
+     "parce": "Parce que la voix du citoyen s'arrête souvent à la porte de la mairie.",
+     "fonction": "Participation citoyenne"
+    },
+    {
+     "nom": "Bao Community",
+     "parce": "Parce que l'association, la tontine et le village organisent déjà la vie.",
+     "fonction": "Communautés & associations"
+    },
+    {
+     "nom": "Bao Pulse",
+     "parce": "Parce qu'un écosystème se pilote avec des mesures, pas des impressions.",
+     "fonction": "Observatoire de l'écosystème"
+    },
+    {
+     "nom": "Bao Support",
+     "parce": "Parce qu'un litige sans recours fait perdre confiance à tout le monde.",
+     "fonction": "Support & médiation litiges"
+    },
+    {
+     "nom": "Bao Microprogrammes",
+     "parce": "Parce que chaque administration a ses formulaires, et aucune la même application.",
+     "fonction": "Mini-apps administratives"
+    }
+   ]
+  },
+  {
+   "cle": "office",
+   "nom": "IA",
+   "modules": [
+    {
+     "nom": "Bao Assistance",
+     "parce": "Parce que tout le monde ne lit pas, mais tout le monde parle.",
+     "fonction": "Assistant IA unifié (LLM + SLM)"
+    },
+    {
+     "nom": "Agent Studio",
+     "parce": "Parce qu'une petite entreprise n'a pas de développeur sous la main.",
+     "fonction": "Fabrique d'agents no-code"
+    },
+    {
+     "nom": "Bao Generator",
+     "parce": "Parce qu'un logiciel sur mesure coûte plus qu'un commerce ne gagne.",
+     "fonction": "Générateur d'apps no-code"
+    },
+    {
+     "nom": "Bao Talent AI",
+     "parce": "Parce qu'un comptable ou un juriste à plein temps est hors de portée d'une PME.",
+     "fonction": "Marketplace d'agents IA"
+    },
+    {
+     "nom": "Bao Intelligence",
+     "parce": "Parce que sans historique bancaire, il faut une autre façon de prouver qu'on est fiable.",
+     "fonction": "Analytique & scoring IA"
+    }
+   ]
+  }
+ ],
+ "etapes": [
+  {
+   "titre": "Téléchargez Baobab",
+   "texte": "Une application légère, pensée pour les smartphones Android d'entrée de gamme."
+  },
+  {
+   "titre": "Créez votre Bao eID",
+   "texte": "30 secondes avec votre numéro de téléphone. Montez en niveau au fil de vos certifications pour accéder à plus de services."
+  },
+  {
+   "titre": "Activez votre wallet",
+   "texte": "Rechargez via Mobile Money, Orange ou Express Union. Envoyez, recevez, payez immédiatement."
+  },
+  {
+   "titre": "Explorez les modules",
+   "texte": "Chaque module que vous activez améliore votre Bao Score et débloque de nouveaux avantages — microcrédit, assurance, eGov."
+  }
+ ],
+ "mesh": {
+  "kicker": "Exclusivité Baobab",
+  "titre": "Ça marche même",
+  "titre_em": "sans réseau.",
+  "chapeau": "Quand la 4G lâche, Bao Mesh prend le relais. Votre téléphone crée un réseau avec ceux qui vous entourent — paiements, messagerie et accès à vos données continuent de fonctionner.",
+  "points": [
+   {
+    "titre": "Paiements offline signés",
+    "texte": "Envoyez jusqu'à 25 000 XAF sans internet — la transaction est sécurisée cryptographiquement et synchronisée dès que le réseau revient."
+   },
+   {
+    "titre": "Messagerie P2P chiffrée",
+    "texte": "Vos messages circulent de téléphone en téléphone via Bluetooth et WiFi Direct — chiffrés de bout en bout."
+   },
+   {
+    "titre": "SOS broadcast d'urgence",
+    "texte": "En cas de catastrophe ou de coupure totale, une alerte d'urgence se propage de proche en proche jusqu'aux secours."
+   }
+  ]
+ },
+ "hero": {
+  "tagline": "Payer · Identifier · Communiquer · Même sans réseau",
+  "sous_titre": "Paiements, identité, messagerie, commerce, services publics, épargne, IA en Fulfulde — même sans internet. Baobab est l'écosystème numérique pensé pour votre réalité."
+ }
+}
