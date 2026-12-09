@@ -2264,6 +2264,9 @@ footer{background:var(--ink-2);padding:4rem 5vw 2.5rem;}
 @media(max-width:1100px){.parti-promesse{min-height:0;}}
 @media(max-width:600px){.partis{margin-top:3rem;padding:3.25rem 0 3.5rem;}.pillar-why p,.porte-why{font-size:1rem;}}
 /* == fin passe design == */
+/* selecteur de langue (masque tant que les traductions sont incompletes) */
+.nav-langue{display:flex;align-items:center;gap:.5rem;margin-left:.5rem;}
+.nav-langue[hidden]{display:none;}
 /* == menu commun (nav_commun.py) == */
 .nav-links{gap:1.5rem;}
 .nav-links a{white-space:nowrap;}
