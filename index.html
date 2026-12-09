@@ -1848,6 +1848,7 @@ footer{background:var(--ink-2);padding:4rem 5vw 2.5rem;}
 .wl-legal{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:rgba(246,241,231,.28);letter-spacing:.04em;text-align:center;margin-top:.85rem;line-height:1.6;}
 .wl-success{text-align:center;padding:1rem 0;}
 .wl-success-ico{font-size:3rem;margin-bottom:1rem;animation:treePulse 2s ease-in-out infinite;}
+.wl-off{display:none !important;}
 @keyframes treePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .wl-success-title{font-family:'Fraunces',serif;font-size:1.8rem;font-weight:600;color:var(--ivory);margin-bottom:.6rem;letter-spacing:-.02em;}
 .wl-success-sub{font-size:.88rem;color:rgba(246,241,231,.6);line-height:1.8;max-width:460px;margin:0 auto 1.5rem;}
@@ -2382,27 +2383,27 @@ document.addEventListener('DOMContentLoaded', function() {
     </div><!-- /.hero-logo-wrap -->
 
     <div class="hero-tagline">Payer<span class="tg-dot">·</span>Identifier<span class="tg-dot">·</span>Communiquer<span class="tg-dot">·</span>Même sans réseau</div>
-    <div class="hero-badge holo"><span class="hero-badge-dot"></span>Beta fermée ouverte · Cameroun · 2026</div>
+    <div class="hero-badge holo"><span class="hero-badge-dot"></span>Bêta fermée · Cameroun</div>
     <h1>Une seule app<br>pour <span class="foil">tout faire</span><br>en Afrique.</h1>
     <p class="hero-sub">Paiements, identité, messagerie, commerce, services publics, épargne, IA en Fulfulde — même sans internet. Baobab est l'écosystème numérique pensé pour votre réalité.</p>
 
-    <!-- Boutons App Store / Google Play (badge "Bientôt Q3 2026" honnête — beta fermée) -->
+    <!-- Boutons App Store / Google Play (badge "Bientôt" honnête — bêta fermée) -->
     <div class="hero-stores">
-      <a href="#rejoindre" class="store-btn open-modal" aria-label="Télécharger sur l'App Store (bientôt disponible Q3 2026)">
+      <a href="#rejoindre" class="store-btn open-modal" aria-label="Télécharger sur l'App Store (bientôt disponible)">
         <svg width="22" height="22" viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
         <span class="store-btn-text">
           <span class="store-btn-top">Bientôt sur</span>
           <span class="store-btn-name">App Store</span>
         </span>
-        <span class="store-soon">Q3 2026</span>
+        <span class="store-soon">Bientôt</span>
       </a>
-      <a href="#rejoindre" class="store-btn open-modal" aria-label="Télécharger sur Google Play (bientôt disponible Q3 2026)">
+      <a href="#rejoindre" class="store-btn open-modal" aria-label="Télécharger sur Google Play (bientôt disponible)">
         <svg width="22" height="22" viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
         <span class="store-btn-text">
           <span class="store-btn-top">Bientôt sur</span>
           <span class="store-btn-name">Google Play</span>
         </span>
-        <span class="store-soon">Q3 2026</span>
+        <span class="store-soon">Bientôt</span>
       </a>
     </div>
 
@@ -2413,7 +2414,7 @@ document.addEventListener('DOMContentLoaded', function() {
       </a>
       <a href="#pourquoi" class="btn-secondary">Découvrir Baobab</a>
     </div>
-    <div class="hero-social-proof">
+    <div class="hero-social-proof wl-off">
       <div class="sp-avatars">
         <div class="sp-ring sp-ring-live"><div class="sp-ring-av">👩🏾</div></div>
         <div class="sp-ring"><div class="sp-ring-av">👨🏿</div></div>
@@ -2421,7 +2422,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="sp-ring"><div class="sp-ring-av">👨🏾</div></div>
         <div class="sp-ring" style="background:var(--bl);"><div class="sp-ring-av" style="font-size:10px;font-weight:700;color:var(--b);">+</div></div>
       </div>
-      <p class="sp-text"><b id="spCount" class="loading" data-target="12000">12 000+</b> personnes sur liste d'attente<span class="sp-live" id="spLive"><span class="sp-live-dot"></span>live</span></p>
+      <p class="sp-text"><b id="spCount" class="loading" data-target="0">0</b> personnes sur liste d'attente<span class="sp-live" id="spLive"><span class="sp-live-dot"></span>live</span></p>
     </div>
   </div>
 
@@ -2445,14 +2446,14 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!-- ── LIVE COUNTER — Chiffre fort vers ambition continentale ── -->
-<section class="livecount-section">
+<section class="livecount-section wl-off">
   <div class="livecount-wrap">
     <div class="lc-eyebrow fd">
       <span class="lc-pulse"></span>
       <span>Liste d'attente · LIVE</span>
     </div>
 
-    <div class="lc-number fd" id="lcNumber" data-target="12000">12 000</div>
+    <div class="lc-number fd" id="lcNumber" data-target="0">0</div>
 
     <div class="lc-caption fd">personnes attendent déjà l'accès à <em>Baobab.</em></div>
 
@@ -2531,7 +2532,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="pillar-num">Pilier ③</div>
       </div>
       <div class="pillar-title">Échanges unifiés</div>
-      <div class="pillar-desc">Messagerie E2EE, appels, mail, drive, visioconférence, live shopping, réseau social, marketplace B2C/B2B/C2M, suite bureautique. WhatsApp, Jumia, YouTube, Office — fusionnés en une seule interface souveraine de moins de 30 Mo.</div>
+      <div class="pillar-desc">Messagerie E2EE, appels, mail, drive, visioconférence, live shopping, réseau social, marketplace B2C/B2B/C2M, suite bureautique. WhatsApp, Jumia, YouTube, Office — fusionnés en une seule interface souveraine légère.</div>
       <div class="pillar-tags"><span class="ptag">BAO MESSENGER</span><span class="ptag">BAO MARCHÉ</span><span class="ptag">BAO WORKSPACE</span></div>
     </div>
 
@@ -2601,7 +2602,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <div class="step-circle">1</div>
           <div>
             <div class="step-title">Téléchargez Baobab</div>
-            <div class="step-desc">Moins de 30 Mo. Compatible avec tous les smartphones Android depuis 2019 — même les entrée de gamme.</div>
+            <div class="step-desc">Une application légère, pensée pour les smartphones Android d'entrée de gamme.</div>
           </div>
         </div>
         <div class="step-v fd2">
@@ -2621,7 +2622,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <div class="step-v fd">
           <div class="step-circle">4</div>
           <div>
-            <div class="step-title">Explorez les 87 services</div>
+            <div class="step-title">Explorez les modules</div>
             <div class="step-desc">Chaque module que vous activez améliore votre Bao Score et débloque de nouveaux avantages — microcrédit, assurance, eGov.</div>
           </div>
         </div>
@@ -2641,140 +2642,92 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- ── MODULES ── -->
 <section id="modules">
-  <span class="stag"><div class="pill g fd">87 services intégrés</div></span>
+  <span class="stag"><div class="pill g fd">44 modules · 6 univers</div></span>
   <div class="stitle fd">Tout ce dont vous avez besoin<br><em>au quotidien.</em></div>
   <p class="sbody fd" style="margin-top:1rem;">De la messagerie à la gestion d'entreprise, en passant par le streaming et les services gouvernementaux — chaque service parle aux autres.</p>
 
   <!-- Featured highlights (9 modules phares en scroll horizontal) -->
   <div class="modules-scroll">
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,76,63,.1);">💳</div><div class="mod-card-name">Bao Pay</div><div class="mod-card-desc">Paiements P2P, marchands, factures — MDR 0,87%</div><div class="mod-card-tag mod-tag-pay">PAIEMENTS</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(184,134,11,.1);">🆔</div><div class="mod-card-name">Bao eID</div><div class="mod-card-desc">Identité numérique certifiée par l'État, niveaux N0-N5</div><div class="mod-card-tag mod-tag-id">IDENTITÉ</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(30,96,145,.1);">💬</div><div class="mod-card-name">Bao Messenger</div><div class="mod-card-desc">Messagerie E2EE, appels, groupes — protocole Signal</div><div class="mod-card-tag mod-tag-msg">MESSAGERIE</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(107,45,92,.1);">🎬</div><div class="mod-card-name">Bao Tube</div><div class="mod-card-desc">Vidéos, fan clubs, streaming africain local</div><div class="mod-card-tag mod-tag-media">DIVERTISSEMENT</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(194,65,12,.1);">🛒</div><div class="mod-card-name">Bao Marché</div><div class="mod-card-desc">Commerce avec escrow intégré, livraison via CAMPOST</div><div class="mod-card-tag mod-tag-com">COMMERCE</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,122,74,.1);">🏦</div><div class="mod-card-name">Bao eBank</div><div class="mod-card-desc">Épargne, crédit, tontines numériques, cartes VISA</div><div class="mod-card-tag mod-tag-bank">BANQUE</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,76,63,.1);">🏛️</div><div class="mod-card-name">Bao eGov</div><div class="mod-card-desc">Actes, permis, impôts, CNPS — 38 ministères</div><div class="mod-card-tag mod-tag-gov">SERVICES PUBLICS</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(184,134,11,.1);">🤖</div><div class="mod-card-name">Mama Karo IA</div><div class="mod-card-desc">IA vocale multilingue — Fulfulde, Ewondo, Pidgin</div><div class="mod-card-tag mod-tag-ai">INTELLIGENCE ARTIFICIELLE</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(107,45,92,.1);">💼</div><div class="mod-card-name">Bao Management</div><div class="mod-card-desc">ERP SYSCOHADA complet pour les PME et TPE</div><div class="mod-card-tag mod-tag-erp">ENTREPRISE</div></div>
-    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(194,65,12,.1);">📦</div><div class="mod-card-name">Bao Logistic</div><div class="mod-card-desc">Livraisons via 374 bureaux CAMPOST et agents VRP</div><div class="mod-card-tag mod-tag-log">LOGISTIQUE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,76,63,.1);">💳</div><div class="mod-card-name">Bao Pay</div><div class="mod-card-desc">Paiement universel & QR</div><div class="mod-card-tag mod-tag-pay">PAIEMENTS</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(184,134,11,.1);">🆔</div><div class="mod-card-name">Bao eID</div><div class="mod-card-desc">Identité KYC N0→N5 · consentement · preuves</div><div class="mod-card-tag mod-tag-id">IDENTITÉ</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(30,96,145,.1);">💬</div><div class="mod-card-name">Bao Messenger</div><div class="mod-card-desc">Messagerie sociale, groupes, appels</div><div class="mod-card-tag mod-tag-msg">MESSAGERIE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(107,45,92,.1);">🛍️</div><div class="mod-card-name">Bao Marketplace</div><div class="mod-card-desc">Place de marché B2C, avec séquestre</div><div class="mod-card-tag mod-tag-media">COMMERCE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,122,74,.1);">🏦</div><div class="mod-card-name">Bao eBank</div><div class="mod-card-desc">Banque digitale BANGE</div><div class="mod-card-tag mod-tag-com">BANQUE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(194,65,12,.1);">🏛️</div><div class="mod-card-name">Bao eGov</div><div class="mod-card-desc">Services administratifs en ligne</div><div class="mod-card-tag mod-tag-bank">SERVICES PUBLICS</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(15,76,63,.1);">🤲</div><div class="mod-card-name">Bao Assistance</div><div class="mod-card-desc">Assistant IA unifié, en ligne et hors ligne</div><div class="mod-card-tag mod-tag-gov">INTELLIGENCE ARTIFICIELLE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(184,134,11,.1);">🧾</div><div class="mod-card-name">Bao POS</div><div class="mod-card-desc">Caisse marchand SYSCOHADA</div><div class="mod-card-tag mod-tag-ai">COMMERCE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(30,96,145,.1);">📦</div><div class="mod-card-name">Bao Logistic</div><div class="mod-card-desc">Livraison & suivi GPS</div><div class="mod-card-tag mod-tag-erp">LOGISTIQUE</div></div>
+    <div class="mod-card gc fd"><div class="gc-grain"></div><div class="gc-glint"></div><div class="mod-card-ico" style="background:rgba(107,45,92,.1);">🎬</div><div class="mod-card-name">Bao Tube</div><div class="mod-card-desc">Vidéos longues & VOD</div><div class="mod-card-tag mod-tag-log">DIVERTISSEMENT</div></div>
   </div>
 
-  <!-- Explorateur complet — 87 modules filtrables par catégorie -->
+  <!-- Explorateur complet — modules du catalogue du proto, filtrables par univers -->
   <div class="mod-explorer fd">
     <div class="mod-explorer-hd">
-      <div class="mod-explorer-title">Explorer les 87 modules</div>
-      <div class="mod-explorer-sub">Cliquez une catégorie pour filtrer</div>
+      <div class="mod-explorer-title">Explorer les 44 modules</div>
+      <div class="mod-explorer-sub">Six univers — cliquez-en un pour filtrer</div>
     </div>
 
     <div class="mod-tabs" role="tablist">
-      <button class="mod-tab active" data-cat="all" role="tab" aria-selected="true">Tous<span class="mod-tab-count">87</span></button>
-      <button class="mod-tab" data-cat="trust" role="tab">Identité &amp; Confiance<span class="mod-tab-count">14</span></button>
-      <button class="mod-tab" data-cat="office" role="tab">Office &amp; Com<span class="mod-tab-count">10</span></button>
-      <button class="mod-tab" data-cat="social" role="tab">Social &amp; Médias<span class="mod-tab-count">10</span></button>
-      <button class="mod-tab" data-cat="pay" role="tab">Pay &amp; Wallet<span class="mod-tab-count">20</span></button>
-      <button class="mod-tab" data-cat="hub" role="tab">Marketplace &amp; Gov<span class="mod-tab-count">10</span></button>
-      <button class="mod-tab" data-cat="mgmt" role="tab">Support &amp; ERP<span class="mod-tab-count">23</span></button>
+      <button class="mod-tab active" data-cat="all" role="tab" aria-selected="true">Tous<span class="mod-tab-count">44</span></button>
+      <button class="mod-tab" data-cat="trust" role="tab">Identité<span class="mod-tab-count">4</span></button>
+      <button class="mod-tab" data-cat="pay" role="tab">Finance<span class="mod-tab-count">9</span></button>
+      <button class="mod-tab" data-cat="hub" role="tab">Commerce<span class="mod-tab-count">8</span></button>
+      <button class="mod-tab" data-cat="social" role="tab">Social<span class="mod-tab-count">11</span></button>
+      <button class="mod-tab" data-cat="mgmt" role="tab">Public<span class="mod-tab-count">7</span></button>
+      <button class="mod-tab" data-cat="office" role="tab">IA<span class="mod-tab-count">5</span></button>
     </div>
 
     <div class="mod-grid">
-      <!-- Onglet 1 — Identité & Confiance (14) -->
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🆔</div><div class="mod-tile-name">Bao eID</div><div class="mod-tile-desc">Identité numérique certifiée État · N0-N5</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">📮</div><div class="mod-tile-name">Bao ePoBox</div><div class="mod-tile-desc">Boîte postale numérique CAMPOST</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🌟</div><div class="mod-tile-name">Bao Essentials</div><div class="mod-tile-desc">43 prestations + 26 fonctionnalités quotidiennes</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🗣️</div><div class="mod-tile-name">Bao Langue</div><div class="mod-tile-desc">Voix Ewondo · Fulfulde · Pidgin · 20+ langues</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🧩</div><div class="mod-tile-name">Bao Microprogrammes</div><div class="mod-tile-desc">Mini-apps store + SDK + AI Builder</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🤲</div><div class="mod-tile-name">Bao Assistance</div><div class="mod-tile-desc">Karo &amp; Elephant IA · 8 canaux support</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">📡</div><div class="mod-tile-name">Bao Mesh</div><div class="mod-tile-desc">5 couches USSD · HaLow · TVWS · LAPS</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">💓</div><div class="mod-tile-name">Bao Pulse</div><div class="mod-tile-desc">Observatoire civique + gamification</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">✋</div><div class="mod-tile-name">Bao Consent</div><div class="mod-tile-desc">Consentement blockchain + ZKP · 7 canaux</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🔐</div><div class="mod-tile-name">Bao Proof</div><div class="mod-tile-desc">Preuves W3C VC + ZKP · 18 types</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🛡️</div><div class="mod-tile-name">Bao Compliance</div><div class="mod-tile-desc">AML/CFT 11 couches + Veritas 9 sources</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🗝️</div><div class="mod-tile-name">Bao eWallet</div><div class="mod-tile-desc">Coffre numérique · 13 sources · héritage</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🌳</div><div class="mod-tile-name">Bao Trust Score</div><div class="mod-tile-desc">Score 350-950 sur 5 dimensions</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🖥️</div><div class="mod-tile-name">Bao Desktop</div><div class="mod-tile-desc">Runtime PC unifié multi-device</div></div>
-
-      <!-- Onglet 2 — Office & Com (10) -->
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">💬</div><div class="mod-tile-name">Bao Messenger</div><div class="mod-tile-desc">Messagerie E2EE · protocole Signal</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">📞</div><div class="mod-tile-name">Bao Call</div><div class="mod-tile-desc">Appels VoIP HD · qualité 4G+</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">📧</div><div class="mod-tile-name">Bao Mail</div><div class="mod-tile-desc">Email natif souverain @baobab.cm</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">💾</div><div class="mod-tile-name">Bao Drive</div><div class="mod-tile-desc">Stockage chiffré · partage E2EE</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🏢</div><div class="mod-tile-name">Bao Workspace</div><div class="mod-tile-desc">Bureau collaboratif temps réel</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🎓</div><div class="mod-tile-name">Bao Skills LMS</div><div class="mod-tile-desc">Formation + certificats numériques</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🎥</div><div class="mod-tile-name">Bao Conference</div><div class="mod-tile-desc">Visio + webinars haute qualité</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">📂</div><div class="mod-tile-name">Bao GED</div><div class="mod-tile-desc">Gestion documentaire &amp; archivage</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">✅</div><div class="mod-tile-name">Bao Task</div><div class="mod-tile-desc">Tâches · projets · Kanban</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🎧</div><div class="mod-tile-name">Bao Contact Center AI</div><div class="mod-tile-desc">Centre relation client IA</div></div>
-
-      <!-- Onglet 3 — Social & Médias (10) -->
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📸</div><div class="mod-tile-name">Bao Instants</div><div class="mod-tile-desc">Stories micro-posts façon Instagram</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎞️</div><div class="mod-tile-name">Bao Réels</div><div class="mod-tile-desc">Vidéos courtes verticales</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎬</div><div class="mod-tile-name">Bao Tube</div><div class="mod-tile-desc">Vidéos longues · fan clubs créateurs</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📺</div><div class="mod-tile-name">Bao VOD</div><div class="mod-tile-desc">Vidéo à la demande · films africains</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Bao Live Shopping</div><div class="mod-tile-desc">Commerce live + cadeaux 50%</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎵</div><div class="mod-tile-name">Bao Music</div><div class="mod-tile-desc">Streaming audio · artistes locaux</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📡</div><div class="mod-tile-name">Bao IPTV</div><div class="mod-tile-desc">TV traditionnelle nationale intégrée</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📰</div><div class="mod-tile-name">Bao Kiosque</div><div class="mod-tile-desc">Presse numérique &amp; magazines</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎮</div><div class="mod-tile-name">Bao Entertainment</div><div class="mod-tile-desc">Jeux · quiz · billetterie</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">✈️</div><div class="mod-tile-name">Bao Travel</div><div class="mod-tile-desc">Voyages · guides · réservations</div></div>
-
-      <!-- Onglet 4 — Pay & Wallet (20) -->
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">👛</div><div class="mod-tile-name">Bao Wallet</div><div class="mod-tile-desc">Wallet multi-comptes paiement</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Pay</div><div class="mod-tile-desc">Gateway paiement · MDR 0,87%</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💰</div><div class="mod-tile-name">Bao Credit</div><div class="mod-tile-desc">Lignes de crédit personnel</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🏦</div><div class="mod-tile-name">Bao Loan</div><div class="mod-tile-desc">Prêts business &amp; micro-loans PME</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🛒</div><div class="mod-tile-name">Bao BNPL</div><div class="mod-tile-desc">Buy Now Pay Later · 3x / 12x</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">☂️</div><div class="mod-tile-name">Bao Insurance</div><div class="mod-tile-desc">Assurance générale CIMA</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🩺</div><div class="mod-tile-name">Bao Health Insurance</div><div class="mod-tile-desc">Couverture santé</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🏠</div><div class="mod-tile-name">Bao Property Insurance</div><div class="mod-tile-desc">Habitation · auto</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📈</div><div class="mod-tile-name">Bao Investment</div><div class="mod-tile-desc">Portefeuille &amp; robo-advisor</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📊</div><div class="mod-tile-name">Bao Stocks</div><div class="mod-tile-desc">Trading BRVM + actions globales</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📜</div><div class="mod-tile-name">Bao Bonds</div><div class="mod-tile-desc">Obligations &amp; emprunts d'État</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">👴</div><div class="mod-tile-name">Bao Pension</div><div class="mod-tile-desc">Plans retraite long terme</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">₿</div><div class="mod-tile-name">Bao Crypto</div><div class="mod-tile-desc">Wallet &amp; trading cryptos</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🖼️</div><div class="mod-tile-name">Bao NFT</div><div class="mod-tile-desc">Marketplace NFT créateurs</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🔁</div><div class="mod-tile-name">Bao DeFi</div><div class="mod-tile-desc">Finance décentralisée &amp; yield</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🥩</div><div class="mod-tile-name">Bao Staking</div><div class="mod-tile-desc">Mise cryptos pour rendement</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🌉</div><div class="mod-tile-name">Bao Bridge</div><div class="mod-tile-desc">Transferts cross-chain</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🔄</div><div class="mod-tile-name">Bao Exchange</div><div class="mod-tile-desc">DEX décentralisé</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🔒</div><div class="mod-tile-name">Bao Vault</div><div class="mod-tile-desc">Coffre multi-sig sécurisé</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🤝</div><div class="mod-tile-name">Bao Lending</div><div class="mod-tile-desc">Prêts P2P décentralisés</div></div>
-
-      <!-- Onglet 5 — Marketplace & Gov (10) -->
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛒</div><div class="mod-tile-name">Bao Marketplace B2C</div><div class="mod-tile-desc">E-commerce + escrow intégré</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏪</div><div class="mod-tile-name">Bao Mall B2B</div><div class="mod-tile-desc">Achats entreprises B2B</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏭</div><div class="mod-tile-name">Bao C2M</div><div class="mod-tile-desc">Factory direct · sans intermédiaire</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📇</div><div class="mod-tile-name">Bao Bizz Center</div><div class="mod-tile-desc">Annuaire entreprises + matching</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏘️</div><div class="mod-tile-name">Bao Local Market</div><div class="mod-tile-desc">Commerce hyper-local quartier</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🗳️</div><div class="mod-tile-name">Bao Citizen</div><div class="mod-tile-desc">Engagement civique &amp; signalement</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">👥</div><div class="mod-tile-name">Bao Community</div><div class="mod-tile-desc">Groupes · associations · tontines</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏛️</div><div class="mod-tile-name">Bao eGov</div><div class="mod-tile-desc">38 ministères · actes · permis · impôts</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📦</div><div class="mod-tile-name">Bao Logistic</div><div class="mod-tile-desc">Livraisons CAMPOST 374 bureaux</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">⚖️</div><div class="mod-tile-name">Bao eGov+</div><div class="mod-tile-desc">État civil · foncier · justice</div></div>
-
-      <!-- Onglet 6 — Support & ERP (23) -->
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🛠️</div><div class="mod-tile-name">Bao Support</div><div class="mod-tile-desc">Support technique · escalade IA</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📶</div><div class="mod-tile-name">Bao Telecom</div><div class="mod-tile-desc">Intégration MTN · Orange · Camtel</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">☎️</div><div class="mod-tile-name">Bao Call Center AI</div><div class="mod-tile-desc">Centre d'appels IA 24/7</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🎯</div><div class="mod-tile-name">Bao Talent Agent</div><div class="mod-tile-desc">IA recrutement &amp; matching</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">💼</div><div class="mod-tile-name">Bao Talent Marketplace</div><div class="mod-tile-desc">Freelance · missions courtes</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">✨</div><div class="mod-tile-name">Bao Generator</div><div class="mod-tile-desc">Génération contenu IA multimodal</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧠</div><div class="mod-tile-name">Bao Consultant</div><div class="mod-tile-desc">IA conseil business</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🔬</div><div class="mod-tile-name">Bao Analyst</div><div class="mod-tile-desc">Analyse données &amp; BI</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📒</div><div class="mod-tile-name">Bao Finance</div><div class="mod-tile-desc">Comptabilité SYSCOHADA + rapports</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧑‍💼</div><div class="mod-tile-name">Bao HR</div><div class="mod-tile-desc">RH · paie · contrats CNPS</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📦</div><div class="mod-tile-name">Bao Inventory</div><div class="mod-tile-desc">Stock &amp; entrepôt temps réel</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📝</div><div class="mod-tile-name">Bao Procurement</div><div class="mod-tile-desc">Bons commande · achats</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📈</div><div class="mod-tile-name">Bao Sales</div><div class="mod-tile-desc">CRM · pipeline ventes</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📣</div><div class="mod-tile-name">Bao Marketing</div><div class="mod-tile-desc">Gestion campagnes multi-canal</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📊</div><div class="mod-tile-name">Bao Analytics</div><div class="mod-tile-desc">Business Intelligence dashboards</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">⚖️</div><div class="mod-tile-name">Bao Compliance Mgmt</div><div class="mod-tile-desc">Audit interne &amp; conformité</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🏬</div><div class="mod-tile-name">Bao Points</div><div class="mod-tile-desc">POS retail Soundbox · 200k+ agents M18</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🚛</div><div class="mod-tile-name">Bao VRP</div><div class="mod-tile-desc">Vehicle routing logistique</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">👷</div><div class="mod-tile-name">Bao Field</div><div class="mod-tile-desc">Gestion agents terrain</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">📢</div><div class="mod-tile-name">Bao Ads Manager</div><div class="mod-tile-desc">Régie publicitaire Mesh Ads</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧪</div><div class="mod-tile-name">Bao Dev Studio</div><div class="mod-tile-desc">Portail développeurs + APIs</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🤖</div><div class="mod-tile-name">Bao Agent Studio</div><div class="mod-tile-desc">Création bots IA personnalisés</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧾</div><div class="mod-tile-name">Bao Fiscal</div><div class="mod-tile-desc">Compliance fiscale DGI</div></div>
+      <!-- Identité — Vous, prouvé et protégé. -->
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🆔</div><div class="mod-tile-name">Bao eID</div><div class="mod-tile-desc">Identité KYC N0→N5 · DID · Consentement · Preuves · Conformité</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🌳</div><div class="mod-tile-name">Bao Trust</div><div class="mod-tile-desc">Réputation &amp; Bao Score</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">📮</div><div class="mod-tile-name">Bao ePoBox</div><div class="mod-tile-desc">Adresse ePoBox certifiée</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🗣️</div><div class="mod-tile-name">Bao Langue</div><div class="mod-tile-desc">Omnilangue vocale CEMAC</div></div>
+      <!-- Finance — Votre argent, partout. -->
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Pay</div><div class="mod-tile-desc">Paiement universel &amp; QR</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">👛</div><div class="mod-tile-name">Bao Wallet</div><div class="mod-tile-desc">Portefeuille multi-devises</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Cartes</div><div class="mod-tile-desc">Cartes BANGE · interchange</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🏦</div><div class="mod-tile-name">Bao eBank</div><div class="mod-tile-desc">Banque digitale BANGE</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📊</div><div class="mod-tile-name">Bao Solde</div><div class="mod-tile-desc">Tableau de bord financier 360°</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🛒</div><div class="mod-tile-name">Bao BNPL</div><div class="mod-tile-desc">Paiement fractionné</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">☂️</div><div class="mod-tile-name">Bao Assurance</div><div class="mod-tile-desc">Micro-assurance CIMA</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💰</div><div class="mod-tile-name">Épargne &amp; Crédit</div><div class="mod-tile-desc">Épargne &amp; micro-crédit Bao Score</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📈</div><div class="mod-tile-name">Bourse BVMAC</div><div class="mod-tile-desc">Investissement &amp; titres</div></div>
+      <!-- Commerce — Acheter, vendre, livrer. -->
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Bao Marketplace</div><div class="mod-tile-desc">Place de marché B2C</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏪</div><div class="mod-tile-name">Bao Mall</div><div class="mod-tile-desc">Boutiques officielles de marques</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏭</div><div class="mod-tile-name">Bao C2M</div><div class="mod-tile-desc">Du client au fabricant</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Live Shopping</div><div class="mod-tile-desc">Vente en direct vidéo</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🧾</div><div class="mod-tile-name">Bao POS</div><div class="mod-tile-desc">Caisse marchand SYSCOHADA</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📦</div><div class="mod-tile-name">Bao Logistic</div><div class="mod-tile-desc">Livraison &amp; suivi GPS</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🌟</div><div class="mod-tile-name">Bao Life</div><div class="mod-tile-desc">Services à la personne</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📢</div><div class="mod-tile-name">Bao Ads</div><div class="mod-tile-desc">Régie publicitaire</div></div>
+      <!-- Social — Créer, regarder, partager. -->
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📸</div><div class="mod-tile-name">Bao Instants</div><div class="mod-tile-desc">Stories éphémères</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎞️</div><div class="mod-tile-name">Bao Réels</div><div class="mod-tile-desc">Vidéos courtes</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎬</div><div class="mod-tile-name">Bao Tube</div><div class="mod-tile-desc">Vidéos longues &amp; VOD</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🔴</div><div class="mod-tile-name">Bao Live</div><div class="mod-tile-desc">Diffusion en direct</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎵</div><div class="mod-tile-name">Bao Musique</div><div class="mod-tile-desc">Streaming audio</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📺</div><div class="mod-tile-name">Bao IPTV</div><div class="mod-tile-desc">Chaînes &amp; télévision</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">💬</div><div class="mod-tile-name">Bao Messenger</div><div class="mod-tile-desc">Messagerie sociale</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📞</div><div class="mod-tile-name">Bao Call</div><div class="mod-tile-desc">Téléphone, lignes et appels</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📼</div><div class="mod-tile-name">Bao Voice Mail</div><div class="mod-tile-desc">Messagerie vocale</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎮</div><div class="mod-tile-name">Bao Entertainment</div><div class="mod-tile-desc">Billetterie &amp; jeux régulés</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎓</div><div class="mod-tile-name">Bao Skills</div><div class="mod-tile-desc">Masterclasses &amp; cours</div></div>
+      <!-- Public — L'État à portée de tap. -->
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🚨</div><div class="mod-tile-name">Bao SOS</div><div class="mod-tile-desc">Alerte et numéros d’urgence</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🏛️</div><div class="mod-tile-name">Bao eGov</div><div class="mod-tile-desc">Services administratifs en ligne</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🗳️</div><div class="mod-tile-name">Bao Citizen</div><div class="mod-tile-desc">Participation citoyenne</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🤝</div><div class="mod-tile-name">Bao Community</div><div class="mod-tile-desc">Communautés &amp; associations</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">💓</div><div class="mod-tile-name">Bao Pulse</div><div class="mod-tile-desc">Observatoire de l'écosystème</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🛟</div><div class="mod-tile-name">Bao Support</div><div class="mod-tile-desc">Support &amp; médiation litiges</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧩</div><div class="mod-tile-name">Bao Microprogrammes</div><div class="mod-tile-desc">Mini-apps administratives</div></div>
+      <!-- IA — L'intelligence intégrée. -->
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤲</div><div class="mod-tile-name">Bao Assistance</div><div class="mod-tile-desc">Assistant IA unifié (LLM + SLM)</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤖</div><div class="mod-tile-name">Agent Studio</div><div class="mod-tile-desc">Fabrique d'agents no-code</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">⚙️</div><div class="mod-tile-name">Bao Generator</div><div class="mod-tile-desc">Générateur d'apps no-code</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🧠</div><div class="mod-tile-name">Bao Talent AI</div><div class="mod-tile-desc">Marketplace d'agents IA</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🔎</div><div class="mod-tile-name">Bao Intelligence</div><div class="mod-tile-desc">Analytique &amp; scoring IA</div></div>
     </div>
   </div>
 </section>
@@ -2792,7 +2745,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <div class="eid-lv"><div class="eid-lv-badge">N1</div><div class="eid-lv-body"><div class="eid-lv-title">Wallet activé</div><div class="eid-lv-desc">Paiements, envois, Marketplace sécurisée</div></div><div class="eid-lv-unlock">+Escrow</div></div>
       <div class="eid-lv"><div class="eid-lv-badge">N2</div><div class="eid-lv-body"><div class="eid-lv-title">Communiquant</div><div class="eid-lv-desc">Messenger, réseau social, Bao Score activé</div></div><div class="eid-lv-unlock">+Social</div></div>
       <div class="eid-lv"><div class="eid-lv-badge">N3</div><div class="eid-lv-body"><div class="eid-lv-title">Commerçant</div><div class="eid-lv-desc">Boutique Bao, avis clients, historique ventes</div></div><div class="eid-lv-unlock">+Boutique</div></div>
-      <div class="eid-lv h"><div class="eid-lv-badge">N4</div><div class="eid-lv-body"><div class="eid-lv-title">Financé</div><div class="eid-lv-desc">Microcrédit en 5 min · BNPL · Cartes VISA</div></div><div class="eid-lv-unlock">+Crédit</div></div>
+      <div class="eid-lv h"><div class="eid-lv-badge">N4</div><div class="eid-lv-body"><div class="eid-lv-title">Financé</div><div class="eid-lv-desc">Microcrédit en 5 min · BNPL · Cartes BANGE</div></div><div class="eid-lv-unlock">+Crédit</div></div>
       <div class="eid-lv h"><div class="eid-lv-badge">N5</div><div class="eid-lv-body"><div class="eid-lv-title">Institutionnel</div><div class="eid-lv-desc">eGov complet · PKI légale OHADA · ERP</div></div><div class="eid-lv-unlock">+eGov</div></div>
     </div>
   </div>
@@ -3041,28 +2994,29 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- ── USE CASES ── -->
 <section class="sec-green" id="temoignages" style="padding-top:0;">
-  <span class="stag"><div class="pill" style="background:rgba(217,164,38,.15);color:var(--g3);border-color:rgba(217,164,38,.35);">Ils utilisent Baobab</div></span>
+  <span class="stag"><div class="pill" style="background:rgba(217,164,38,.15);color:var(--g3);border-color:rgba(217,164,38,.35);">Scénarios d'usage</div></span>
   <div class="stitle light fd" style="margin-top:.85rem;">Pour chaque parcours de vie,<br><em>une version de Baobab.</em></div>
+  <p class="sbody fd" style="color:rgba(246,241,231,.62);margin-top:.9rem;font-size:.82rem;">Personnages illustratifs : ce sont des situations pour lesquelles Baobab est conçu, pas des témoignages.</p>
   <div class="usecases-grid" style="margin-top:3.5rem;">
     <div class="uc fd">
       <div class="uc-avatar" style="background:rgba(15,76,63,.3);">👩🏾</div>
       <div class="uc-name">Mireille</div>
       <div class="uc-role">COMMERÇANTE · DOUALA</div>
-      <div class="uc-quote">"Avant, mes clients payaient cash à la livraison et je perdais 2 ventes sur 5. Avec Bao Escrow, tout est sécurisé — même quand je livre à Bafoussam sans réseau stable."</div>
+      <div class="uc-quote">Payer à la livraison fait perdre des ventes. Avec le séquestre, l'argent reste bloqué jusqu'à la confirmation de livraison — même quand on livre là où le réseau est instable.</div>
       <div class="uc-modules"><span class="uc-mod">BAO PAY</span><span class="uc-mod">BAO MARCHÉ</span><span class="uc-mod">BAO MESH</span></div>
     </div>
     <div class="uc fd2">
       <div class="uc-avatar" style="background:rgba(15,76,63,.3);">👨🏿</div>
       <div class="uc-name">Oumarou</div>
       <div class="uc-role">AGRICULTEUR · NGAOUNDÉRÉ</div>
-      <div class="uc-quote">"Je posais mes questions à Mama Karo IA en Fulfulde — sans connexion, au milieu du champ. Il m'a dit exactement quelle maladie attaquait mon maïs et comment traiter."</div>
-      <div class="uc-modules"><span class="uc-mod">MAMA KARO IA IA</span><span class="uc-mod">BAO BVAPH</span><span class="uc-mod">OFFLINE</span></div>
+      <div class="uc-quote">Poser une question à Mama Karo en fulfulde, sans connexion, depuis le champ — l'assistant tourne sur le téléphone.</div>
+      <div class="uc-modules"><span class="uc-mod">BAO ASSISTANCE</span><span class="uc-mod">BAO LANGUE</span><span class="uc-mod">OFFLINE</span></div>
     </div>
     <div class="uc fd3">
       <div class="uc-avatar" style="background:rgba(15,76,63,.3);">👩🏽</div>
       <div class="uc-name">Patricia</div>
       <div class="uc-role">COMPTABLE PME · YAOUNDÉ</div>
-      <div class="uc-quote">"Bao Management gère notre compta SYSCOHADA, la paie de nos 12 employés et nos déclarations DGI. J'ai réduit mon temps administratif de 60%."</div>
+      <div class="uc-quote">Comptabilité SYSCOHADA, paie et déclarations fiscales au même endroit, au lieu de quatre outils séparés.</div>
       <div class="uc-modules"><span class="uc-mod">BAO MANAGEMENT</span><span class="uc-mod">BAO EGOV</span><span class="uc-mod">BAO PAY</span></div>
     </div>
   </div>
@@ -3072,7 +3026,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <section id="roadmap">
   <div class="roadmap-intro fd">
     <span class="stag"><div class="pill g">Roadmap</div></span>
-    <div class="stitle" style="margin-top:.85rem;">De Yaoundé à 50+ pays.<br><em>4 phases, 94 modules, 6 vagues continentales.</em></div>
+    <div class="stitle" style="margin-top:.85rem;">De Yaoundé à 50+ pays.<br><em>4 phases, 6 vagues continentales.</em></div>
     <p class="sbody">Baobab se construit d'abord au Cameroun (P0 → P2) puis se réplique sur le continent par vagues linguistico-culturelles (P3). Chaque vague exploite une langue commune et un cadre juridique partagé pour amortir le coût d'acquisition et réutiliser toute la stack déjà construite (Bao eID · Veritas · Bao Compliance · Bange · CAMPOST).</p>
   </div>
 
@@ -3251,7 +3205,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <circle class="rm-pulse-ring" cx="284" cy="347" r="10"/>
           <circle class="rm-pulse-ring delay1" cx="284" cy="347" r="10"/>
           <circle class="rm-pulse-ring delay2" cx="284" cy="347" r="10"/>
-          <circle class="rm-dot-origin" cx="284" cy="347" r="9"><title>Cameroun · Ancrage Q3 2026 · 28M</title></circle>
+          <circle class="rm-dot-origin" cx="284" cy="347" r="9"><title>Cameroun · Ancrage · 28M</title></circle>
         </g>
 
         <!-- Labels des anchors -->
@@ -3374,14 +3328,14 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="urg-pulse"></div>
     <span class="urg-ic">🔴</span>
     <div class="urg-body">
-      <div class="urg-eye">Places limitées</div>
-      <div class="urg-msg">Beta fermée — seulement 5 000 accès prioritaires en Q3 2026</div>
+      <div class="urg-eye">Bêta fermée</div>
+      <div class="urg-msg">Accès par vagues au Cameroun — inscrivez-vous pour être prévenu en priorité</div>
     </div>
-    <button class="urg-act open-modal">Réserver</button>
+    <button class="urg-act open-modal">M'inscrire</button>
     <button class="urg-x" onclick="this.closest('.urg-bar').classList.add('dismiss')" aria-label="Fermer">✕</button>
   </div>
   <div class="cta-title">Rejoignez la révolution<br>numérique <em>africaine.</em></div>
-  <p class="cta-sub">Baobab ouvre sa beta fermée au Cameroun. Soyez parmi les premiers à accéder à l'écosystème numérique souverain de l'Afrique.</p>
+  <p class="cta-sub">Baobab prépare l'ouverture de sa bêta fermée au Cameroun. Soyez parmi les premiers à accéder à l'écosystème numérique souverain de l'Afrique.</p>
 
   <!-- Inline waitlist form -->
   <div class="wl-box fd" id="waitlistBox">
@@ -3709,7 +3663,7 @@ document.querySelectorAll('.open-modal').forEach(btn=>{
     };
 
     try{
-      const ENDPOINT='https://api.baobab.app/api/v1/waitlist';
+      const ENDPOINT='https://api.baobabsuper.app/api/v1/waitlist';
       const res=await fetch(ENDPOINT,{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
@@ -3743,8 +3697,8 @@ document.querySelectorAll('.open-modal').forEach(btn=>{
     /* Mettre à jour le compteur social proof */
     const sp=document.querySelector('.sp-text b');
     if(sp){
-      const n=parseInt(sp.textContent.replace(/\D/g,''),10)||12000;
-      sp.textContent=(n+1).toLocaleString('fr-FR')+'+';
+      const n=parseInt(sp.textContent.replace(/\D/g,''),10)||0;
+      if(n>0) sp.textContent=(n+1).toLocaleString('fr-FR')+'+';
     }
   }
 
@@ -3844,8 +3798,8 @@ setTimeout(()=>{
    5. Fallback sur la valeur statique si l'API est indisponible
 ──────────────────────────────────────────────────────────────────────── */
 (function(){
-  const STATS_URL  = 'https://api.baobab.app/api/v1/waitlist/stats';
-  const FALLBACK   = 12000;   // valeur affichée si API down
+  const STATS_URL  = 'https://api.baobabsuper.app/api/v1/waitlist/stats';
+  const FALLBACK   = 0;       // aucune valeur de repli : sans API, le compteur est masqué
   const REFRESH_MS = 60_000;  // refresh silencieux toutes les 60s
 
   const spCount    = document.getElementById('spCount');
@@ -3916,6 +3870,8 @@ setTimeout(()=>{
       if(!res.ok) throw new Error('HTTP '+res.status);
       const data = await res.json();
       const total = data.total || FALLBACK;
+      if(!(total>0)) throw new Error('compteur vide');
+      document.querySelectorAll('.wl-off').forEach(function(n){n.classList.remove('wl-off');});
 
       if(animate){
         // Lever le skeleton
@@ -3940,13 +3896,9 @@ setTimeout(()=>{
 
     }catch(err){
       clearTimeout(timeout);
-      if(animate){
-        // Fallback : afficher la valeur statique sans animation
-        if(spCount){ spCount.classList.remove('loading'); spCount.textContent = fmt(FALLBACK) + '+'; }
-        if(statEl){ statEl.classList.remove('loading'); statEl.style.position=''; statEl.textContent = fmt(FALLBACK); }
-        if(lcNumber) lcNumber.textContent = fmt(FALLBACK);
-        updateLiveTargets(FALLBACK);
-      }
+      /* Pas d'API ou compteur vide : on ne montre AUCUN chiffre (règle « rien de factice »). */
+      document.querySelectorAll('.livecount-section,.hero-social-proof').forEach(function(n){n.classList.add('wl-off');});
+      if(spCount) spCount.classList.remove('loading');
     }finally{
       firstLoad = false;
     }
