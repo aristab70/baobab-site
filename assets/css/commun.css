@@ -1,0 +1,77 @@
+/* Menu et pied de page communs aux pages secondaires (À propos, Partenaires, Carrières, Confidentialité).
+   Même dessin que l'accueil (assets/css/site1.css). Couleurs en dur : ces pages n'ont pas toutes les mêmes variables. */
+nav.site-nav{
+  position:sticky;top:0;z-index:200;
+  padding:1rem 5vw;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  background:rgba(251,247,238,.92);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(26,25,21,.09);transition:box-shadow .3s;
+}
+nav.site-nav.lifted{box-shadow:0 2px 20px rgba(15,76,63,.08);}
+.site-nav .nav-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;font-size:1rem;}
+.site-nav .nav-emblem{
+  width:34px;height:34px;border-radius:9px;overflow:hidden;
+  background:linear-gradient(135deg,#0F4C3F,#186C59);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(15,76,63,.25);border:1px solid rgba(217,164,38,.3);
+}
+.site-nav .nav-emblem img{width:28px;height:28px;object-fit:contain;display:block;}
+.site-nav .nav-wordmark{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:600;letter-spacing:-.035em;color:#1A1915;}
+.site-nav .nav-wordmark b{color:#0F4C3F;font-weight:600;}
+.site-nav .nav-links{display:flex;align-items:center;gap:1.5rem;}
+.site-nav .nav-links a{text-decoration:none;color:#5C5B51;font-size:.83rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.site-nav .nav-links a:hover{color:#0F4C3F;}
+.site-nav .nav-links a[aria-current="page"]{color:#0F4C3F;font-weight:700;box-shadow:0 2px 0 #D9A426;}
+.site-nav .nav-links a.nav-cta{background:#0F4C3F;color:#fff;padding:.5rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;box-shadow:none;}
+.site-nav .nav-links a.nav-cta:hover{background:#0A3A30;color:#fff;}
+.site-nav a:focus-visible,.site-nav button:focus-visible,.site-footer a:focus-visible{outline:2px solid #D9A426;outline-offset:3px;border-radius:4px;}
+.site-nav .nav-hamburger{
+  display:none;flex-direction:column;justify-content:center;gap:5px;
+  width:44px;height:44px;background:none;border:none;cursor:pointer;padding:8px;
+}
+.site-nav .nav-hamburger span{display:block;width:26px;height:2px;background:#1A1915;border-radius:2px;transition:all .3s cubic-bezier(.23,1,.32,1);}
+.site-nav .nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.site-nav .nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+.site-nav .nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+@media(max-width:1020px){
+  .site-nav .nav-links{
+    display:none;flex-direction:column;align-items:flex-start;
+    position:absolute;top:100%;left:0;right:0;
+    background:#FBF7EE;
+    padding:1.2rem 5vw 1.8rem;gap:.35rem;
+    border-bottom:1px solid rgba(26,25,21,.09);
+    box-shadow:0 8px 24px rgba(15,76,63,.08);
+  }
+  .site-nav .nav-links.open{display:flex;}
+  .site-nav .nav-links a{font-size:1.02rem;padding:.6rem 0;width:100%;}
+  .site-nav .nav-links a[aria-current="page"]{box-shadow:none;}
+  .site-nav .nav-links a.nav-cta{width:auto;margin-top:.6rem;padding:.75rem 1.4rem;font-size:.9rem;}
+  .site-nav .nav-hamburger{display:flex;}
+}
+
+/* Pied de page */
+footer.site-footer{background:#2B2A24;padding:4rem 5vw 2.5rem;margin-top:0;border-top:0;color:#9A9788;font-size:1rem;}
+.site-footer .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:4rem;margin:0 auto 3rem;max-width:1200px;}
+.site-footer .footer-brand{font-family:'Fraunces',Georgia,serif;font-size:1.5rem;font-weight:600;color:#F6F1E7;margin-bottom:.6rem;}
+.site-footer .footer-tagline{font-size:.82rem;color:#B5B2A4;line-height:1.65;margin-bottom:1.2rem;max-width:34ch;}
+.site-footer .footer-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.28rem .8rem;border-radius:20px;background:rgba(246,241,231,.08);border:1px solid rgba(246,241,231,.16);font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;color:#D9CFB8;letter-spacing:.06em;}
+.site-footer .footer-col-title{font-family:'JetBrains Mono',monospace;font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B5B2A4;margin-bottom:1.1rem;}
+.site-footer .footer-col a{display:block;color:rgba(246,241,231,.72);text-decoration:none;font-size:.85rem;margin-bottom:.55rem;transition:color .2s;}
+.site-footer .footer-col a:hover{color:#fff;}
+.site-footer .footer-col a[aria-current="page"]{color:#D9A426;}
+.site-footer .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.07);padding-top:1.5rem;max-width:1200px;margin:0 auto;}
+.site-footer .footer-copy{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(246,241,231,.6);letter-spacing:.04em;}
+@media(max-width:900px){.site-footer .footer-top{grid-template-columns:1fr 1fr;gap:2.5rem;}}
+@media(max-width:560px){
+  .site-footer .footer-top{grid-template-columns:1fr;gap:2rem;}
+  .site-footer .footer-bottom{flex-direction:column;align-items:flex-start;gap:.5rem;}
+}
+
+/* Passage d'une page à l'autre : fondu, sans page blanche (navigateurs récents) */
+@media (prefers-reduced-motion: no-preference){
+  @view-transition{navigation:auto;}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}
+}

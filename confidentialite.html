@@ -12,20 +12,35 @@
 :root{--paper:#FBF7EE;--ink:#1A1915;--muted:#5C5B51;--b:#0F4C3F;--g:#8B6508;--line:rgba(26,25,21,.12);}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,-apple-system,"Segoe UI",sans-serif;line-height:1.65;font-size:17px;}
-header{border-bottom:1px solid var(--line);padding:1rem 5vw;display:flex;align-items:center;gap:.7rem;}
-header img{width:34px;height:auto;border-radius:8px;}
-header a{color:var(--b);font-weight:700;text-decoration:none;letter-spacing:.04em;}
 main{max-width:46rem;margin:0 auto;padding:2.5rem 5vw 4rem;}
 h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(1.9rem,5vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 .4rem;}
 h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:1.25rem;margin:2.2rem 0 .5rem;color:var(--b);}
 p,li{color:var(--ink);} .date{color:var(--muted);font-size:.9rem;margin:0 0 1.6rem;}
 ul{padding-left:1.2rem;} li{margin:.3rem 0;}
 a{color:var(--b);} a:focus-visible{outline:2px solid var(--g);outline-offset:2px;}
-footer{border-top:1px solid var(--line);padding:1.2rem 5vw;color:var(--muted);font-size:.85rem;}
 </style>
+<link rel="stylesheet" href="/assets/css/commun.css?v=20261210">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
-<header><img src="assets/img/logo-nav.jpg" alt=""><a href="/">BAOBAB</a></header>
+<nav class="site-nav" id="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="/" aria-label="Baobab, retour à l'accueil">
+    <span class="nav-emblem"><img src="/assets/img/logo-nav.jpg" alt="" width="28" height="28"></span>
+    <span class="nav-wordmark">BAO<b>BAB</b></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="/#pourquoi">Pourquoi Baobab ?</a>
+    <a href="/#modules">Modules</a>
+    <a href="/#mesh">Bao Mesh</a>
+    <a href="/about.html">À propos</a>
+    <a href="/partners.html">Partenaires</a>
+    <a href="/careers.html">Carrières</a>
+    <a href="/#rejoindre" class="nav-cta">Rejoindre la bêta</a>
+  </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
 <main>
 <h1>Confidentialité</h1>
 <p class="date">Mise à jour le 9 décembre 2026 · Speed Network SAS, Yaoundé, Cameroun</p>
@@ -60,6 +75,39 @@ footer{border-top:1px solid var(--line);padding:1.2rem 5vw;color:var(--muted);fo
 
 <p><a href="/">← Retour au site</a></p>
 </main>
-<footer>© 2026 Speed Network SAS</footer>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">BAOBAB</div>
+      <p class="footer-tagline">L'écosystème numérique souverain de l'Afrique — identité, paiements, messagerie, commerce et IA en une seule application.</p>
+      <div class="footer-badge">🌳 Speed Network SAS · Yaoundé · Cameroun</div>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Découvrir</div>
+      <a href="/#pourquoi">Pourquoi Baobab ?</a>
+      <a href="/#ecosysteme">L'écosystème</a>
+      <a href="/#modules">Les modules</a>
+      <a href="/#mesh">Bao Mesh, sans réseau</a>
+      <a href="/#roadmap">Feuille de route</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Entreprise</div>
+      <a href="/about.html">À propos</a>
+      <a href="/partners.html">Partenaires</a>
+      <a href="/careers.html">Carrières</a>
+      <a href="mailto:contact@baobabsuper.app">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Légal</div>
+      <a href="/confidentialite.html" aria-current="page">Confidentialité</a>
+      <a href="/#rejoindre">Rejoindre la bêta</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 SPEED NETWORK SAS · TOUS DROITS RÉSERVÉS</span>
+    <span class="footer-copy">contact@baobabsuper.app</span>
+  </div>
+</footer>
+<script src="/assets/js/commun.js?v=20261210" defer></script>
 </body>
 </html>

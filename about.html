@@ -21,13 +21,6 @@ body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);-we
 a{text-decoration:none;color:inherit;}
 
 /* NAV */
-nav{position:sticky;top:0;z-index:100;background:rgba(251,247,238,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:0 5vw;height:64px;display:flex;align-items:center;justify-content:space-between;}
-.nav-logo{font-family:'Fraunces',serif;font-size:1.25rem;font-weight:700;color:var(--b);letter-spacing:-.02em;}
-.nav-links{display:flex;gap:2rem;align-items:center;}
-.nav-links a{font-size:.83rem;font-weight:500;color:var(--muted);transition:color .2s;}
-.nav-links a:hover{color:var(--b);}
-.nav-cta{background:var(--b);color:#fff;padding:.45rem 1.1rem;border-radius:8px;font-size:.82rem;font-weight:600;transition:background .2s;}
-.nav-cta:hover{background:var(--b2);}
 
 /* HERO */
 .hero{padding:7rem 5vw 5rem;max-width:1100px;margin:0 auto;}
@@ -89,29 +82,36 @@ hr{border:none;border-top:1px solid var(--line);margin:0 5vw;}
 .cta-btn:hover{transform:translateY(-2px);}
 
 /* FOOTER */
-footer{background:var(--ink-2);padding:3rem 5vw 2rem;}
-.footer-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
-.footer-copy{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(246,241,231,.2);letter-spacing:.04em;}
 
 @media(max-width:768px){
   .section-grid,.values,.team-grid,.stats-row{grid-template-columns:1fr;}
   .hero h1{font-size:2.4rem;}
-  .nav-links{display:none;}
+  
 }
 </style>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
+<link rel="stylesheet" href="/assets/css/commun.css?v=20261210">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
-<nav>
-  <a href="/" class="nav-logo">🌳 Baobab</a>
-  <div class="nav-links">
-    <a href="/">Accueil</a>
-    <a href="/about.html" style="color:var(--b);font-weight:600;">À propos</a>
-    <a href="/careers.html">Carrières</a>
-    <a href="mailto:contact@baobabsuper.app">Contact</a>
+<nav class="site-nav" id="nav" aria-label="Navigation principale">
+  <a class="nav-logo" href="/" aria-label="Baobab, retour à l'accueil">
+    <span class="nav-emblem"><img src="/assets/img/logo-nav.jpg" alt="" width="28" height="28"></span>
+    <span class="nav-wordmark">BAO<b>BAB</b></span>
+  </a>
+  <div class="nav-links" id="navLinks">
+    <a href="/#pourquoi">Pourquoi Baobab ?</a>
+    <a href="/#modules">Modules</a>
+    <a href="/#mesh">Bao Mesh</a>
+    <a href="/about.html" aria-current="page">À propos</a>
     <a href="/partners.html">Partenaires</a>
-    <a href="/#rejoindre" class="nav-cta">Rejoindre la beta</a>
+    <a href="/careers.html">Carrières</a>
+    <a href="/#rejoindre" class="nav-cta">Rejoindre la bêta</a>
   </div>
+  <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
 </nav>
 
 <div class="hero">
@@ -133,7 +133,7 @@ footer{background:var(--ink-2);padding:3rem 5vw 2rem;}
       <div class="stat-label">Pays visés</div>
     </div>
     <div class="stat">
-      <div class="stat-val">44</div>
+      <div class="stat-val">87</div>
       <div class="stat-label">Modules au catalogue</div>
     </div>
     <div class="stat">
@@ -265,20 +265,43 @@ footer{background:var(--ink-2);padding:3rem 5vw 2rem;}
 <div class="cta-band">
   <h2>Croyez en <em>l'Afrique numérique ?</em></h2>
   <p>Rejoignez la beta fermée ou explorez nos opportunités de carrière et de partenariat.</p>
-  <a href="/" class="cta-btn">Rejoindre la beta fermée</a>
+  <a href="/#rejoindre" class="cta-btn">Rejoindre la beta fermée</a>
 </div>
 
-<footer>
-  <div class="footer-inner">
-    <span class="footer-copy">© 2026 SPEED NETWORK SAS · YAOUNDÉ · CAMEROUN</span>
-    <span class="footer-copy">contact@baobabsuper.app</span>
-    <div style="display:flex;gap:1.5rem;">
-      <a href="/about.html" style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(246,241,231,.3);letter-spacing:.04em;">À PROPOS</a>
-      <a href="/careers.html" style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(246,241,231,.3);letter-spacing:.04em;">CARRIÈRES</a>
-      <a href="/partners.html" style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:rgba(246,241,231,.3);letter-spacing:.04em;">PARTENAIRES</a>
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">BAOBAB</div>
+      <p class="footer-tagline">L'écosystème numérique souverain de l'Afrique — identité, paiements, messagerie, commerce et IA en une seule application.</p>
+      <div class="footer-badge">🌳 Speed Network SAS · Yaoundé · Cameroun</div>
     </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Découvrir</div>
+      <a href="/#pourquoi">Pourquoi Baobab ?</a>
+      <a href="/#ecosysteme">L'écosystème</a>
+      <a href="/#modules">Les modules</a>
+      <a href="/#mesh">Bao Mesh, sans réseau</a>
+      <a href="/#roadmap">Feuille de route</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Entreprise</div>
+      <a href="/about.html" aria-current="page">À propos</a>
+      <a href="/partners.html">Partenaires</a>
+      <a href="/careers.html">Carrières</a>
+      <a href="mailto:contact@baobabsuper.app">Contact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Légal</div>
+      <a href="/confidentialite.html">Confidentialité</a>
+      <a href="/#rejoindre">Rejoindre la bêta</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 SPEED NETWORK SAS · TOUS DROITS RÉSERVÉS</span>
+    <span class="footer-copy">contact@baobabsuper.app</span>
   </div>
 </footer>
 
+<script src="/assets/js/commun.js?v=20261210" defer></script>
 </body>
 </html>

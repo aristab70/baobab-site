@@ -26,26 +26,29 @@
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></noscript>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,300;9..144,1,400;9..144,1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,300;9..144,1,400;9..144,1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/site1.css?v=20261209b">
+<link rel="stylesheet" href="assets/css/site1.css?v=20261210">
 
 <!-- ── SYSTÈME I18N MULTI-LANGUE ── -->
-<script src="assets/js/page1.js?v=20261209b" defer></script>
+<script src="assets/js/page1.js?v=20261210" defer></script>
 <noscript><style>.fd,.fd2,.fd3{opacity:1 !important;transform:none !important}</style></noscript>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/api/*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 
 <!-- ── NAV ── -->
 <nav id="nav">
-  <a class="nav-logo" href="#">
+  <a class="nav-logo" href="/" aria-label="Baobab, haut de page">
     <div class="nav-emblem"><img src="assets/img/logo-nav.jpg" alt="Baobab" width="28" height="28" style="object-fit:contain;display:block;"></div>
     <span class="nav-wordmark">BAO<b>BAB</b></span>
   </a>
   <div class="nav-links" id="navLinks">
-    <a href="#pourquoi">Pourquoi Baobab ?</a>
-    <a href="#modules">Modules</a>
-    <a href="#mesh">Bao Mesh</a>
-    <a href="#roadmap">Roadmap</a>
-    <a href="#rejoindre" class="nav-cta" id="navCtaBtn">Rejoindre la beta</a>
+    <a href="/#pourquoi">Pourquoi Baobab ?</a>
+    <a href="/#modules">Modules</a>
+    <a href="/#mesh">Bao Mesh</a>
+    <a href="/about.html">À propos</a>
+    <a href="/partners.html">Partenaires</a>
+    <a href="/careers.html">Carrières</a>
+    <a href="/#rejoindre" class="nav-cta" id="navCtaBtn">Rejoindre la bêta</a>
   </div>
   <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false">
     <span></span><span></span><span></span>
@@ -181,7 +184,7 @@
 <div class="stats-bar" style="margin:0;border-radius:0;">
   <div class="stat fd"><div class="stat-v">5</div><div class="stat-l">Couches de connexion</div></div>
   <div class="stat fd2"><div class="stat-v">9</div><div class="stat-l">Sources d'identité</div></div>
-  <div class="stat fd3"><div class="stat-v">44</div><div class="stat-l">Modules au catalogue</div></div>
+  <div class="stat fd3"><div class="stat-v">87</div><div class="stat-l">Modules au catalogue</div></div>
 </div>
 
 <!-- ── POURQUOI ── -->
@@ -189,6 +192,7 @@
   <span class="stag"><div class="pill g fd">Pourquoi Baobab ?</div></span>
   <div class="stitle fd">Huit piliers.<br><em>Un écosystème complet.</em></div>
   <p class="sbody fd" style="margin-top:1rem;">Chaque fonctionnalité de Baobab répond à un besoin réel, une réalité africaine, une opportunité trop longtemps manquée. Pas un détail n'a été laissé au hasard.</p>
+  <p class="why-legend fd">La preuve, pilier par pilier : <b>la réalité</b> d'abord, <b>la réponse</b> ensuite.</p>
 
   <!-- Sept piliers -->
   <div class="pillars-grid" style="margin-top:3.5rem;">
@@ -199,7 +203,9 @@
         <div class="pillar-num">Pilier ①</div>
       </div>
       <div class="pillar-title">Identité numérique souveraine</div>
-      <div class="pillar-desc">Un passeport numérique africain. KYC progressif en 6 niveaux — de l'anonymat (N0) à la confiance premium (N5) — accessible par USSD depuis un simple clavier. Biométrie 100 % locale : aucune donnée brute ne quitte jamais votre téléphone. Certifié par la PKI d'État CamGovCA, vérifiable hors ligne par QR code ICAO 9303.</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>Sans pièce d'identité reconnue, on n'ouvre ni compte ni ligne, on ne signe rien à distance. Beaucoup vivent encore sans.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
+      <div class="pillar-desc">Un passeport numérique africain. KYC progressif en 6 niveaux — de l'anonymat (N0) à la confiance premium (N5) — accessible par USSD depuis un simple clavier. Biométrie 100 % locale : aucune donnée brute ne quitte jamais votre téléphone. Conçu pour être certifié par la PKI d'État et vérifiable hors ligne par QR code.</div>
       <div class="pillar-tags"><span class="ptag">BAO EID</span><span class="ptag">PKI CAMGOVCA</span><span class="ptag">ZKP</span></div>
     </div>
 
@@ -209,7 +215,9 @@
         <div class="pillar-num">Pilier ②</div>
       </div>
       <div class="pillar-title">Confiance — le moteur de l'économie</div>
-      <div class="pillar-desc">Un séquestre intégré à chaque paiement : les fonds sont bloqués jusqu'à confirmation de livraison. Bao Score comportemental (350–950) calculé en temps réel sur 5 dimensions. Médiation IA + humaine, litige résolu sous 48h. La fraude structurelle du commerce africain, définitivement résolue.</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>On n'envoie pas d'argent à un vendeur qu'on n'a jamais vu. Faute de confiance, le commerce à distance reste petit.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
+      <div class="pillar-desc">Un séquestre intégré à chaque paiement : les fonds sont bloqués jusqu'à confirmation de livraison. Bao Score comportemental (350–950) calculé en temps réel sur 5 dimensions. Médiation IA + humaine en cas de litige : le vendeur honnête est payé, l'acheteur est protégé.</div>
       <div class="pillar-tags"><span class="ptag">ESCROW</span><span class="ptag">BAO SCORE</span><span class="ptag">MÉDIATION IA</span></div>
     </div>
 
@@ -219,6 +227,8 @@
         <div class="pillar-num">Pilier ③</div>
       </div>
       <div class="pillar-title">Échanges unifiés</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>Une application pour discuter, une pour payer, une pour vendre : autant de comptes et de forfaits, sur un téléphone à la mémoire comptée.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
       <div class="pillar-desc">Messagerie E2EE, appels, mail, drive, visioconférence, live shopping, réseau social, marketplace B2C/B2B/C2M, suite bureautique. WhatsApp, Jumia, YouTube, Office — fusionnés en une seule interface souveraine légère.</div>
       <div class="pillar-tags"><span class="ptag">BAO MESSENGER</span><span class="ptag">BAO MARCHÉ</span><span class="ptag">BAO WORKSPACE</span></div>
     </div>
@@ -229,6 +239,8 @@
         <div class="pillar-num">Pilier ④</div>
       </div>
       <div class="pillar-title">Souveraineté — l'infrastructure d'État</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>Les données des citoyens et des États africains sont le plus souvent gardées hors du continent, sous d'autres lois.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
       <div class="pillar-desc">Trois niveaux de protection des données : les plus sensibles — biométrie, clés privées — ne quittent jamais votre téléphone · les moyennement sensibles — transactions, identité — restent sur le territoire camerounais · les données agrégées et anonymisées peuvent enrichir nos modèles d'intelligence artificielle. PPP zéro CAPEX pour l'État — 38 ministères connectés, paiement des impôts, actes civils, casier judiciaire, concours nationaux. L'État perçoit 30 à 50 % des revenus générés. 520 milliards FCFA d'économies à l'An 5.</div>
       <div class="pillar-tags"><span class="ptag">BAO EGOV</span><span class="ptag">PPP</span><span class="ptag">ANTIC</span></div>
     </div>
@@ -239,7 +251,9 @@
         <div class="pillar-num">Pilier ⑤</div>
       </div>
       <div class="pillar-title">Technologie financière — bancarisation universelle</div>
-      <div class="pillar-desc">Wallet multi-devises (XAF, XOF, NGN, USD, EUR), paiements biométriques Face/Touch/Voice to Pay, microcrédit en 5 min (score ≥ 600), tontines numériques, assurance sinistre < 48h, BNPL, bourse BRVM/BVMAC..</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>La banque est loin et chère. La tontine et le mobile money font le travail, mais ne se parlent pas.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
+      <div class="pillar-desc">Wallet multi-devises (XAF, XOF, NGN, USD, EUR), paiements biométriques Face/Touch/Voice to Pay, microcrédit adossé au Bao Score, tontines numériques, micro-assurance, paiement fractionné, accès à la bourse.</div>
       <div class="pillar-tags"><span class="ptag">BAO PAY</span><span class="ptag">BAO EBANK</span></div>
     </div>
 
@@ -249,6 +263,8 @@
         <div class="pillar-num">Pilier ⑥</div>
       </div>
       <div class="pillar-title">Continuité — résilience totale</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>Le réseau tombe, l'électricité aussi. Un service qui s'arrête avec eux n'est pas un service.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
       <div class="pillar-desc">5 couches de connectivité en cascade : BLE 5.0 · WiFi Direct · LoRa · TVWS · Cloud souverain. Paiements offline signés Ed25519 jusqu'à 25 000 XAF. Alerte SOS propagée de nœud en nœud. Pas de réseau ? Baobab continue de fonctionner, même en pleine brousse.</div>
       <div class="pillar-tags"><span class="ptag">BAO MESH</span><span class="ptag">OFFLINE FIRST</span><span class="ptag">5 COUCHES</span></div>
     </div>
@@ -259,6 +275,8 @@
         <div class="pillar-num">Pilier ⑦</div>
       </div>
       <div class="pillar-title">Intelligence artificielle & inclusion</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>L'IA parle anglais et suppose une connexion. Ici, on parle fulfulde, ewondo, pidgin, haoussa, et le réseau manque.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
       <div class="pillar-desc">Mama Karo IA parle Fulfulde, Ewondo, Pidgin, Haoussa — hors ligne, sur votre téléphone. Project NOMAD déploie des SLM locaux dans les kiosques ruraux sans internet (Orange Pi 5+, Gemma 2B, Phi-3 Mini). Bao Talent AI : 9 agents spécialisés pour les PME (comptabilité OHADA, fiscalité, RH, logistique…). Bao Agent Studio : créez votre propre assistant sans écrire une ligne de code. Aucun utilisateur laissé pour compte.</div>
       <div class="pillar-tags"><span class="ptag">MAMA KARO IA</span><span class="ptag">PROJECT NOMAD</span><span class="ptag">BAO TALENT AI</span><span class="ptag">SLM LOCAL</span></div>
     </div>
@@ -269,10 +287,76 @@
         <div class="pillar-num">Pilier ⑧</div>
       </div>
       <div class="pillar-title">Intégration africaine — la <em>ZLECAF</em> en action</div>
+      <div class="pillar-why"><span class="pillar-lbl">La réalité</span><p>Vendre au pays voisin coûte souvent plus cher que vendre à un autre continent : devises, douanes, paiements.</p></div>
+      <span class="pillar-lbl pillar-lbl-ans">La réponse Baobab</span>
       <div class="pillar-desc">Baobab opérationnalise concrètement la <strong>ZLECAF</strong> (Zone de Libre-Échange Continentale Africaine) et le <strong>PAPSS</strong> (Pan-African Payment &amp; Settlement System) — non comme des slogans politiques, mais comme des rails techniques. Marketplaces B2B et C2M interconnectés sur les 54 États · paiements transfrontaliers PAPSS en monnaies locales, sans dollar intermédiaire · certificats d'origine numériques pour passer les douanes en un scan · Bao PAPS pour les ports d'Afrique centrale, de l'Ouest et de l'Est. Bao Bizz Center matche producteurs et acheteurs à l'échelle continentale. Une infrastructure qui fait <em>circuler les biens, les capitaux et la valeur entre Africains</em> — par et pour les Africains.</div>
       <div class="pillar-tags"><span class="ptag">ZLECAF</span><span class="ptag">PAPSS</span><span class="ptag">BAO PAPS</span><span class="ptag">BAO MALL B2B</span><span class="ptag">54 ÉTATS</span></div>
     </div>
 
+  </div>
+
+  <!-- L'écosystème : huit portes d'entrée (realite_reponse.py) -->
+  <div class="portes fd" id="ecosysteme">
+    <div class="portes-hd">
+      <span class="portes-kicker">L'écosystème</span>
+      <h2 class="portes-title">Huit portes d'entrée, <em>pour que personne ne reste dehors.</em></h2>
+      <p class="portes-lead">Quel que soit l'appareil, le réseau, la langue ou le métier, il existe un chemin vers Baobab. Chacun part d'une réalité de terrain.</p>
+    </div>
+    <div class="portes-grid">
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">📱</span><span class="porte-pour">Sur smartphone</span></div>
+        <h3 class="porte-nom">Baobab, la super-application</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Une application par besoin : autant de comptes, de mots de passe et de forfaits, sur un téléphone à la mémoire comptée.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>87 modules dans une seule application légère, avec une seule identité.</p>
+        <a class="porte-lien" href="#modules">Voir les modules →</a>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">☎️</span><span class="porte-pour">Sur un téléphone à touches</span></div>
+        <h3 class="porte-nom">USSD</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Beaucoup n'ont pas de smartphone, ou pas de forfait internet ce jour-là.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Les services essentiels s'ouvrent par un code composé au clavier, sans internet ni application.</p>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">🗣️</span><span class="porte-pour">À la voix</span></div>
+        <h3 class="porte-nom">Serveur vocal et mode vocal</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Tout le monde ne lit pas, et un écran ne sert à rien à qui ne le voit pas.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>On écoute, on répond, et Mama Karo guide dans sa langue. Sept tapes régulières sur l'écran d'accueil lancent le mode vocal : un geste qu'on fait sans voir.</p>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">🕸️</span><span class="porte-pour">Sans réseau</span></div>
+        <h3 class="porte-nom">Bao Mesh</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Le réseau tombe, l'électricité aussi, et des zones entières ne sont pas couvertes.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Les téléphones se relaient de proche en proche : messages, alertes et petits paiements passent quand même.</p>
+        <a class="porte-lien" href="#mesh">Comprendre Bao Mesh →</a>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">🛖</span><span class="porte-pour">Au village</span></div>
+        <h3 class="porte-nom">Project NOMAD</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Loin des villes, il n'y a ni fibre ni centre de données.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Un point Baobab local, sur un mini-ordinateur sobre en énergie, fait tourner l'IA et les services sur place, sans internet.</p>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">🖥️</span><span class="porte-pour">Sur ordinateur</span></div>
+        <h3 class="porte-nom">Bao Desktop · Bao OS</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Au bureau, les postes dépendent de systèmes sous licence étrangère, coûteux à tenir à jour.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Bao OS, un système libre pour le poste de travail, et Bao Desktop qui relie l'ordinateur au téléphone : on ouvre sa session en scannant un code.</p>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">🏢</span><span class="porte-pour">Pour les entreprises et les administrations</span></div>
+        <h3 class="porte-nom">Bao Performance</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>La gestion tient sur papier et tableur. Les suites étrangères se paient en devises et ignorent la comptabilité OHADA.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Messagerie, documents, comptabilité SYSCOHADA, paie, facturation et stocks dans une même suite, pensée pour travailler hors connexion.</p>
+        <a class="porte-lien" href="/partners.html">Devenir partenaire →</a>
+      </article>
+      <article class="porte">
+        <div class="porte-hd"><span class="porte-ico" aria-hidden="true">✨</span><span class="porte-pour">Pour travailler avec l'IA</span></div>
+        <h3 class="porte-nom">Akhenaton AI</h3>
+        <p class="porte-why"><span class="pillar-lbl">La réalité</span>Les grands assistants d'IA se paient en devises, par carte internationale, et connaissent mal le droit, la presse et les marchés africains.</p>
+        <p class="porte-ans"><span class="pillar-lbl pillar-lbl-ans">La réponse</span>Un seul accès à plusieurs modèles d'IA, avec des réponses appuyées sur des sources africaines. La même intelligence anime la recherche et les assistants de Baobab.</p>
+      </article>
+    </div>
+    <p class="portes-etat">Ces accès sont en construction. La bêta fermée s'ouvrira d'abord au Cameroun.
+      <a href="/about.html">Qui construit Baobab ?</a> · <a href="/partners.html">Devenir partenaire</a> · <a href="/careers.html">Rejoindre l'équipe</a></p>
   </div>
 </section>
 
@@ -329,7 +413,7 @@
 
 <!-- ── MODULES ── -->
 <section id="modules">
-  <span class="stag"><div class="pill g fd">44 modules · 6 univers</div></span>
+  <span class="stag"><div class="pill g fd">87 modules · 6 univers</div></span>
   <div class="stitle fd">Tout ce dont vous avez besoin<br><em>au quotidien.</em></div>
   <p class="sbody fd" style="margin-top:1rem;">De la messagerie à la gestion d'entreprise, en passant par le streaming et les services gouvernementaux — chaque service parle aux autres.</p>
 
@@ -350,8 +434,8 @@
   <!-- Explorateur complet — modules du catalogue du proto, filtrables par univers -->
   <div class="mod-explorer fd">
     <div class="mod-explorer-hd">
-      <div class="mod-explorer-title">Explorer les 44 modules</div>
-      <div class="mod-explorer-sub">Six univers — cliquez-en un pour filtrer</div>
+      <div class="mod-explorer-title">Explorer les modules</div>
+      <div class="mod-explorer-sub">Six univers, 44 modules décrits ici sur les 87 du catalogue. Chacun commence par son « parce que ».</div>
     </div>
 
     <div class="mod-tabs" role="tablist">
@@ -366,55 +450,55 @@
 
     <div class="mod-grid">
       <!-- Identité — Vous, prouvé et protégé. -->
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🆔</div><div class="mod-tile-name">Bao eID</div><div class="mod-tile-desc">Identité KYC N0→N5 · DID · Consentement · Preuves · Conformité</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🌳</div><div class="mod-tile-name">Bao Trust</div><div class="mod-tile-desc">Réputation &amp; Bao Score</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">📮</div><div class="mod-tile-name">Bao ePoBox</div><div class="mod-tile-desc">Adresse ePoBox certifiée</div></div>
-      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🗣️</div><div class="mod-tile-name">Bao Langue</div><div class="mod-tile-desc">Omnilangue vocale</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🆔</div><div class="mod-tile-name">Bao eID</div><div class="mod-tile-why">Parce que sans pièce d'identité, on n'ouvre ni compte, ni ligne, ni dossier.</div><div class="mod-tile-desc">Identité KYC N0→N5 · DID · Consentement · Preuves · Conformité</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🌳</div><div class="mod-tile-name">Bao Trust</div><div class="mod-tile-why">Parce que on achète d'abord à celui dont on connaît la réputation.</div><div class="mod-tile-desc">Réputation &amp; Bao Score</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">📮</div><div class="mod-tile-name">Bao ePoBox</div><div class="mod-tile-why">Parce que beaucoup de rues n'ont ni nom ni numéro.</div><div class="mod-tile-desc">Adresse ePoBox certifiée</div></div>
+      <div class="mod-tile" data-cat="trust"><div class="mod-tile-ico">🗣️</div><div class="mod-tile-name">Bao Langue</div><div class="mod-tile-why">Parce que beaucoup parlent une langue que les applications ignorent.</div><div class="mod-tile-desc">Omnilangue vocale</div></div>
       <!-- Finance — Votre argent, partout. -->
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Pay</div><div class="mod-tile-desc">Paiement universel &amp; QR</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">👛</div><div class="mod-tile-name">Bao Wallet</div><div class="mod-tile-desc">Portefeuille multi-devises</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Cartes</div><div class="mod-tile-desc">Cartes BANGE · interchange</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🏦</div><div class="mod-tile-name">Bao eBank</div><div class="mod-tile-desc">Banque digitale BANGE</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📊</div><div class="mod-tile-name">Bao Solde</div><div class="mod-tile-desc">Tableau de bord financier 360°</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🛒</div><div class="mod-tile-name">Bao BNPL</div><div class="mod-tile-desc">Paiement fractionné</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">☂️</div><div class="mod-tile-name">Bao Assurance</div><div class="mod-tile-desc">Micro-assurance CIMA</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💰</div><div class="mod-tile-name">Épargne &amp; Crédit</div><div class="mod-tile-desc">Épargne &amp; micro-crédit Bao Score</div></div>
-      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📈</div><div class="mod-tile-name">Bourse</div><div class="mod-tile-desc">Investissement &amp; titres</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Pay</div><div class="mod-tile-why">Parce que payer d'un opérateur à l'autre reste compliqué et cher.</div><div class="mod-tile-desc">Paiement universel &amp; QR</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">👛</div><div class="mod-tile-name">Bao Wallet</div><div class="mod-tile-why">Parce que on vit, on commerce et on envoie de l'argent dans plusieurs monnaies.</div><div class="mod-tile-desc">Portefeuille multi-devises</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💳</div><div class="mod-tile-name">Bao Cartes</div><div class="mod-tile-why">Parce que payer en ligne exige une carte que peu de gens obtiennent.</div><div class="mod-tile-desc">Cartes BANGE · interchange</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🏦</div><div class="mod-tile-name">Bao eBank</div><div class="mod-tile-why">Parce que l'agence est loin, et ses conditions hors de portée.</div><div class="mod-tile-desc">Banque digitale BANGE</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📊</div><div class="mod-tile-name">Bao Solde</div><div class="mod-tile-why">Parce que l'argent est éparpillé entre espèces, mobile money et banque.</div><div class="mod-tile-desc">Tableau de bord financier 360°</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">🛒</div><div class="mod-tile-name">Bao BNPL</div><div class="mod-tile-why">Parce que un téléphone ou un frigo se paie rarement en une fois.</div><div class="mod-tile-desc">Paiement fractionné</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">☂️</div><div class="mod-tile-name">Bao Assurance</div><div class="mod-tile-why">Parce que une maladie ou un accident suffit à ruiner un foyer non assuré.</div><div class="mod-tile-desc">Micro-assurance CIMA</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">💰</div><div class="mod-tile-name">Épargne &amp; Crédit</div><div class="mod-tile-why">Parce que la tontine est le premier crédit du continent, et elle tient encore sur un cahier.</div><div class="mod-tile-desc">Épargne &amp; micro-crédit Bao Score</div></div>
+      <div class="mod-tile" data-cat="pay"><div class="mod-tile-ico">📈</div><div class="mod-tile-name">Bourse</div><div class="mod-tile-why">Parce que l'épargne locale finance trop peu les entreprises locales.</div><div class="mod-tile-desc">Investissement &amp; titres</div></div>
       <!-- Commerce — Acheter, vendre, livrer. -->
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Bao Marketplace</div><div class="mod-tile-desc">Place de marché B2C</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏪</div><div class="mod-tile-name">Bao Mall</div><div class="mod-tile-desc">Boutiques officielles de marques</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏭</div><div class="mod-tile-name">Bao C2M</div><div class="mod-tile-desc">Du client au fabricant</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Live Shopping</div><div class="mod-tile-desc">Vente en direct vidéo</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🧾</div><div class="mod-tile-name">Bao POS</div><div class="mod-tile-desc">Caisse marchand SYSCOHADA</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📦</div><div class="mod-tile-name">Bao Logistic</div><div class="mod-tile-desc">Livraison &amp; suivi GPS</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🌟</div><div class="mod-tile-name">Bao Life</div><div class="mod-tile-desc">Services à la personne</div></div>
-      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📢</div><div class="mod-tile-name">Bao Ads</div><div class="mod-tile-desc">Régie publicitaire</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Bao Marketplace</div><div class="mod-tile-why">Parce que on hésite à payer avant d'avoir vu la marchandise.</div><div class="mod-tile-desc">Place de marché B2C</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏪</div><div class="mod-tile-name">Bao Mall</div><div class="mod-tile-why">Parce que la contrefaçon se vend au même étal que l'original.</div><div class="mod-tile-desc">Boutiques officielles de marques</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🏭</div><div class="mod-tile-name">Bao C2M</div><div class="mod-tile-why">Parce que chaque intermédiaire renchérit le prix du producteur.</div><div class="mod-tile-desc">Du client au fabricant</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🛍️</div><div class="mod-tile-name">Live Shopping</div><div class="mod-tile-why">Parce que ici, on achète en voyant le produit et en parlant au vendeur.</div><div class="mod-tile-desc">Vente en direct vidéo</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🧾</div><div class="mod-tile-name">Bao POS</div><div class="mod-tile-why">Parce que la boutique tient encore ses comptes dans un cahier.</div><div class="mod-tile-desc">Caisse marchand SYSCOHADA</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📦</div><div class="mod-tile-name">Bao Logistic</div><div class="mod-tile-why">Parce que livrer sans adresse se règle aujourd'hui en dix appels.</div><div class="mod-tile-desc">Livraison &amp; suivi GPS</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">🌟</div><div class="mod-tile-name">Bao Life</div><div class="mod-tile-why">Parce que un bon plombier ou une bonne nounou se trouve par le bouche-à-oreille.</div><div class="mod-tile-desc">Services à la personne</div></div>
+      <div class="mod-tile" data-cat="hub"><div class="mod-tile-ico">📢</div><div class="mod-tile-name">Bao Ads</div><div class="mod-tile-why">Parce que le petit commerce n'a pas de quoi s'offrir un panneau ou une radio.</div><div class="mod-tile-desc">Régie publicitaire</div></div>
       <!-- Social — Créer, regarder, partager. -->
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📸</div><div class="mod-tile-name">Bao Instants</div><div class="mod-tile-desc">Stories éphémères</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎞️</div><div class="mod-tile-name">Bao Réels</div><div class="mod-tile-desc">Vidéos courtes</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎬</div><div class="mod-tile-name">Bao Tube</div><div class="mod-tile-desc">Vidéos longues &amp; VOD</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🔴</div><div class="mod-tile-name">Bao Live</div><div class="mod-tile-desc">Diffusion en direct</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎵</div><div class="mod-tile-name">Bao Musique</div><div class="mod-tile-desc">Streaming audio</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📺</div><div class="mod-tile-name">Bao IPTV</div><div class="mod-tile-desc">Chaînes &amp; télévision</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">💬</div><div class="mod-tile-name">Bao Messenger</div><div class="mod-tile-desc">Messagerie sociale</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📞</div><div class="mod-tile-name">Bao Call</div><div class="mod-tile-desc">Téléphone, lignes et appels</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📼</div><div class="mod-tile-name">Bao Voice Mail</div><div class="mod-tile-desc">Messagerie vocale</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎮</div><div class="mod-tile-name">Bao Entertainment</div><div class="mod-tile-desc">Billetterie &amp; jeux régulés</div></div>
-      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎓</div><div class="mod-tile-name">Bao Skills</div><div class="mod-tile-desc">Masterclasses &amp; cours</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📸</div><div class="mod-tile-name">Bao Instants</div><div class="mod-tile-why">Parce que les nouvelles du jour se partagent d'abord en images.</div><div class="mod-tile-desc">Stories éphémères</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎞️</div><div class="mod-tile-name">Bao Réels</div><div class="mod-tile-why">Parce que les créateurs africains font l'audience, mais peu en vivent.</div><div class="mod-tile-desc">Vidéos courtes</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎬</div><div class="mod-tile-name">Bao Tube</div><div class="mod-tile-why">Parce que le forfait internet coûte cher, et la vidéo le dévore.</div><div class="mod-tile-desc">Vidéos longues &amp; VOD</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🔴</div><div class="mod-tile-name">Bao Live</div><div class="mod-tile-why">Parce que le culte, le match et le concert se vivent en direct, même de loin.</div><div class="mod-tile-desc">Diffusion en direct</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎵</div><div class="mod-tile-name">Bao Musique</div><div class="mod-tile-why">Parce que la musique africaine s'écoute partout et rémunère mal ses artistes.</div><div class="mod-tile-desc">Streaming audio</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📺</div><div class="mod-tile-name">Bao IPTV</div><div class="mod-tile-why">Parce que les chaînes locales ne sont pas toujours captées là où l'on vit.</div><div class="mod-tile-desc">Chaînes &amp; télévision</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">💬</div><div class="mod-tile-name">Bao Messenger</div><div class="mod-tile-why">Parce que la famille, le quartier et les affaires passent déjà par la messagerie.</div><div class="mod-tile-desc">Messagerie sociale</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📞</div><div class="mod-tile-name">Bao Call</div><div class="mod-tile-why">Parce que appeler coûte encore cher, surtout d'un pays à l'autre.</div><div class="mod-tile-desc">Téléphone, lignes et appels</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">📼</div><div class="mod-tile-name">Bao Voice Mail</div><div class="mod-tile-why">Parce que on préfère souvent parler qu'écrire.</div><div class="mod-tile-desc">Messagerie vocale</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎮</div><div class="mod-tile-name">Bao Entertainment</div><div class="mod-tile-why">Parce que le billet s'achète encore à la porte, en espèces.</div><div class="mod-tile-desc">Billetterie &amp; jeux régulés</div></div>
+      <div class="mod-tile" data-cat="social"><div class="mod-tile-ico">🎓</div><div class="mod-tile-name">Bao Skills</div><div class="mod-tile-why">Parce que un métier s'apprend souvent loin de toute école.</div><div class="mod-tile-desc">Masterclasses &amp; cours</div></div>
       <!-- Public — L'État à portée de tap. -->
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🚨</div><div class="mod-tile-name">Bao SOS</div><div class="mod-tile-desc">Alerte et numéros d’urgence</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🏛️</div><div class="mod-tile-name">Bao eGov</div><div class="mod-tile-desc">Services administratifs en ligne</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🗳️</div><div class="mod-tile-name">Bao Citizen</div><div class="mod-tile-desc">Participation citoyenne</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🤝</div><div class="mod-tile-name">Bao Community</div><div class="mod-tile-desc">Communautés &amp; associations</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">💓</div><div class="mod-tile-name">Bao Pulse</div><div class="mod-tile-desc">Observatoire de l'écosystème</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🛟</div><div class="mod-tile-name">Bao Support</div><div class="mod-tile-desc">Support &amp; médiation litiges</div></div>
-      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧩</div><div class="mod-tile-name">Bao Microprogrammes</div><div class="mod-tile-desc">Mini-apps administratives</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🚨</div><div class="mod-tile-name">Bao SOS</div><div class="mod-tile-why">Parce que en cas d'urgence, peu de gens connaissent le bon numéro.</div><div class="mod-tile-desc">Alerte et numéros d’urgence</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🏛️</div><div class="mod-tile-name">Bao eGov</div><div class="mod-tile-why">Parce que un acte administratif coûte une journée de file et de transport.</div><div class="mod-tile-desc">Services administratifs en ligne</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🗳️</div><div class="mod-tile-name">Bao Citizen</div><div class="mod-tile-why">Parce que la voix du citoyen s'arrête souvent à la porte de la mairie.</div><div class="mod-tile-desc">Participation citoyenne</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🤝</div><div class="mod-tile-name">Bao Community</div><div class="mod-tile-why">Parce que l'association, la tontine et le village organisent déjà la vie.</div><div class="mod-tile-desc">Communautés &amp; associations</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">💓</div><div class="mod-tile-name">Bao Pulse</div><div class="mod-tile-why">Parce que un écosystème se pilote avec des mesures, pas des impressions.</div><div class="mod-tile-desc">Observatoire de l'écosystème</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🛟</div><div class="mod-tile-name">Bao Support</div><div class="mod-tile-why">Parce que un litige sans recours fait perdre confiance à tout le monde.</div><div class="mod-tile-desc">Support &amp; médiation litiges</div></div>
+      <div class="mod-tile" data-cat="mgmt"><div class="mod-tile-ico">🧩</div><div class="mod-tile-name">Bao Microprogrammes</div><div class="mod-tile-why">Parce que chaque administration a ses formulaires, et aucune la même application.</div><div class="mod-tile-desc">Mini-apps administratives</div></div>
       <!-- IA — L'intelligence intégrée. -->
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤲</div><div class="mod-tile-name">Bao Assistance</div><div class="mod-tile-desc">Assistant IA unifié (LLM + SLM)</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤖</div><div class="mod-tile-name">Agent Studio</div><div class="mod-tile-desc">Fabrique d'agents no-code</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">⚙️</div><div class="mod-tile-name">Bao Generator</div><div class="mod-tile-desc">Générateur d'apps no-code</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🧠</div><div class="mod-tile-name">Bao Talent AI</div><div class="mod-tile-desc">Marketplace d'agents IA</div></div>
-      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🔎</div><div class="mod-tile-name">Bao Intelligence</div><div class="mod-tile-desc">Analytique &amp; scoring IA</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤲</div><div class="mod-tile-name">Bao Assistance</div><div class="mod-tile-why">Parce que tout le monde ne lit pas, mais tout le monde parle.</div><div class="mod-tile-desc">Assistant IA unifié (LLM + SLM)</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🤖</div><div class="mod-tile-name">Agent Studio</div><div class="mod-tile-why">Parce que une petite entreprise n'a pas de développeur sous la main.</div><div class="mod-tile-desc">Fabrique d'agents no-code</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">⚙️</div><div class="mod-tile-name">Bao Generator</div><div class="mod-tile-why">Parce que un logiciel sur mesure coûte plus qu'un commerce ne gagne.</div><div class="mod-tile-desc">Générateur d'apps no-code</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🧠</div><div class="mod-tile-name">Bao Talent AI</div><div class="mod-tile-why">Parce que un comptable ou un juriste à plein temps est hors de portée d'une PME.</div><div class="mod-tile-desc">Marketplace d'agents IA</div></div>
+      <div class="mod-tile" data-cat="office"><div class="mod-tile-ico">🔎</div><div class="mod-tile-name">Bao Intelligence</div><div class="mod-tile-why">Parce que sans historique bancaire, il faut une autre façon de prouver qu'on est fiable.</div><div class="mod-tile-desc">Analytique &amp; scoring IA</div></div>
     </div>
   </div>
 </section>
@@ -1157,7 +1241,7 @@
 </section>
 
 <!-- ── FOOTER ── -->
-<footer>
+<footer class="site-footer">
   <div class="footer-top">
     <div>
       <div class="footer-brand">BAOBAB</div>
@@ -1165,26 +1249,24 @@
       <div class="footer-badge">🌳 Speed Network SAS · Yaoundé · Cameroun</div>
     </div>
     <div class="footer-col">
-      <div class="footer-col-title">Produit</div>
-      <a href="#eid">Bao eID</a>
-      <a href="#modules">Bao Pay</a>
-      <a href="#modules">Bao Messenger</a>
-      <a href="#modules">Bao Marketplace</a>
-      <a href="#mesh">Bao Mesh</a>
+      <div class="footer-col-title">Découvrir</div>
+      <a href="/#pourquoi">Pourquoi Baobab ?</a>
+      <a href="/#ecosysteme">L'écosystème</a>
+      <a href="/#modules">Les modules</a>
+      <a href="/#mesh">Bao Mesh, sans réseau</a>
+      <a href="/#roadmap">Feuille de route</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Entreprise</div>
       <a href="/about.html">À propos</a>
+      <a href="/partners.html">Partenaires</a>
       <a href="/careers.html">Carrières</a>
       <a href="mailto:contact@baobabsuper.app">Contact</a>
-      <a href="/partners.html">Partenaires</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Légal</div>
-      <a href="confidentialite.html">Confidentialité</a>
-      
-      
-      <a href="mailto:contact@baobabsuper.app">contact@baobabsuper.app</a>
+      <a href="/confidentialite.html">Confidentialité</a>
+      <a href="/#rejoindre">Rejoindre la bêta</a>
     </div>
   </div>
   <div class="footer-bottom">
@@ -1193,12 +1275,12 @@
   </div>
 </footer>
 
-<script src="assets/js/page2.js?v=20261209b" defer></script>
+<script src="assets/js/page2.js?v=20261210" defer></script>
 
-<link rel="stylesheet" href="assets/css/site2.css?v=20261209b">
-<script src="assets/baobab-tree.js?v=20261209b" defer></script>
+<link rel="stylesheet" href="assets/css/site2.css?v=20261210">
+<script src="assets/baobab-tree.js?v=20261210" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
-<script src="assets/js/page3.js?v=20261209b" defer></script>
+<script src="assets/js/page3.js?v=20261210" defer></script>
 
 </body>
 </html>
