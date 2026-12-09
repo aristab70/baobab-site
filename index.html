@@ -722,6 +722,7 @@ nav.lifted{box-shadow:0 2px 20px rgba(15,76,63,.08);}
   user-select:none;
   filter:drop-shadow(0 2px 5px rgba(15,76,63,.12));
 }
+.hero-logo.hero-tree{width:clamp(190px,26vw,300px);height:auto;aspect-ratio:544/520;border-radius:14px;box-shadow:0 0 0 1px rgba(15,76,63,.10);transform-origin:center center;will-change:transform;filter:none;}
 @keyframes heroPaperFloat{
   0%,100%{transform:translateY(0) rotate(-1.6deg);}
   35%{transform:translateY(-10px) rotate(-.4deg);}
@@ -2377,115 +2378,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="hero-content fd">
     <div class="hero-logo-wrap">
       <div class="hero-logo-shadow"></div>
-    <svg class="hero-logo" viewBox="0 0 200 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Baobab — L'arbre numérique africain">
-<defs>
-  <filter id="lf-glow" x="-100%" y="-100%" width="300%" height="300%">
-    <feGaussianBlur stdDeviation="3.5" result="b"/>
-    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-  </filter>
-  <radialGradient id="lf-tg" cx="50%" cy="40%" r="55%">
-    <stop offset="0%" stop-color="#186C59"/>
-    <stop offset="100%" stop-color="#0A3A30"/>
-  </radialGradient>
-  <radialGradient id="lf-halo" cx="50%" cy="46%" r="52%">
-    <stop offset="0%"   stop-color="#D9A426" stop-opacity="0.22"/>
-    <stop offset="45%"  stop-color="#186C59" stop-opacity="0.09"/>
-    <stop offset="100%" stop-color="#0F4C3F" stop-opacity="0"/>
-  </radialGradient>
-</defs>
-
-<!-- Halo de fond + rayons tournants -->
-<ellipse class="lf-halo" cx="100" cy="105" rx="96" ry="90"/>
-<g class="lf-rays">
-  <path d="M100,105 L 86, 2 L114, 2 Z"   opacity=".13" fill="#D9A426"/>
-  <path d="M100,105 L163,26 L183,50 Z"   opacity=".10" fill="#D9A426"/>
-  <path d="M100,105 L196, 88 L196,116 Z" opacity=".09" fill="#D9A426"/>
-  <path d="M100,105 L172,182 L150,205 Z" opacity=".08" fill="#D9A426"/>
-  <path d="M100,105 L118,210 L 82,210 Z" opacity=".11" fill="#D9A426"/>
-  <path d="M100,105 L 50,202 L 28,178 Z" opacity=".08" fill="#D9A426"/>
-  <path d="M100,105 L  4,116 L  4, 88 Z" opacity=".09" fill="#D9A426"/>
-  <path d="M100,105 L 17, 50 L 37, 26 Z" opacity=".10" fill="#D9A426"/>
-  <path d="M100,105 L 54, 10 L 78, 2 Z"  opacity=".11" fill="#B8860B"/>
-  <path d="M100,105 L122, 2 L148, 10 Z"  opacity=".11" fill="#B8860B"/>
-  <path d="M100,105 L190, 38 L176, 14 Z" opacity=".08" fill="#B8860B"/>
-  <path d="M100,105 L176,194 L192,168 Z" opacity=".07" fill="#B8860B"/>
-</g>
-
-<!-- Branches gauches -->
-<g class="lf-bl">
-  <path d="M 90,68 C 84,60 74,46 62,40 C 48,32 32,36 24,50 C 16,64 20,82 30,94 C 40,106 56,114 80,122 C 84,104 87,86 90,68 Z" fill="url(#lf-tg)"/>
-  <path d="M 90,68 C 80,58 68,42 64,28 C 60,14 66,4 76,6 C 86,8 90,22 91,40 C 91,52 91,60 90,68 Z" fill="#F2EDD8" opacity="0.88"/>
-</g>
-
-<!-- Branches droites -->
-<g class="lf-br">
-  <path d="M 110,68 C 116,60 126,46 138,40 C 152,32 168,36 176,50 C 184,64 180,82 170,94 C 160,106 144,114 120,122 C 116,104 113,86 110,68 Z" fill="#C8BA8C" opacity="0.88"/>
-  <path d="M 110,68 C 120,58 132,42 136,28 C 140,14 134,4 124,6 C 114,8 110,22 109,40 C 109,52 109,60 110,68 Z" fill="#C8BA8C" opacity="0.92"/>
-</g>
-
-<!-- Tronc -->
-<path d="M 90,68 C 92,90 93,118 91,148 L 82,234 L 118,234 L 109,148 C 107,118 108,90 110,68 Z" fill="#6B3A1E"/>
-<ellipse cx="100" cy="232" rx="26" ry="5" fill="#3D1F0A" opacity="0.35"/>
-
-<!-- Arêtes réseau (animated dashes) -->
-<g fill="none" stroke-linecap="round">
-  <line class="lf-e lf-e1" x1="100" y1="22" x2="62" y2="48" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e2" x1="100" y1="22" x2="138" y2="48" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e3" x1="62" y1="48" x2="138" y2="48" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e4" x1="62" y1="48" x2="28" y2="82" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e5" x1="62" y1="48" x2="82" y2="78" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e6" x1="28" y1="82" x2="82" y2="78" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e1" x1="82" y1="78" x2="118" y2="78" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e3" x1="138" y1="48" x2="118" y2="78" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e5" x1="138" y1="48" x2="172" y2="82" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e2" x1="118" y1="78" x2="172" y2="82" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e4" x1="28" y1="82" x2="52" y2="118" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e6" x1="82" y1="78" x2="52" y2="118" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e2" x1="172" y1="82" x2="148" y2="118" stroke="#D9A426" stroke-width="2.2"/>
-  <line class="lf-e lf-e4" x1="118" y1="78" x2="148" y2="118" stroke="#D9A426" stroke-width="2.2"/>
-</g>
-
-<!-- Nœuds simples -->
-<circle class="lf-n" cx="100" cy="22" r="8.5" fill="#D9A426" style="--nd:0s"/>
-<circle class="lf-n" cx="62"  cy="48" r="8.5" fill="#D9A426" style="--nd:.6s"/>
-<circle class="lf-n" cx="138" cy="48" r="8.5" fill="#D9A426" style="--nd:1.2s"/>
-<circle class="lf-n" cx="82"  cy="78" r="8.5" fill="#D9A426" style="--nd:1.8s"/>
-<circle class="lf-n" cx="118" cy="78" r="8.5" fill="#D9A426" style="--nd:2.4s"/>
-
-<!-- Nœud icône $ — Paiements -->
-<g class="lf-ic" style="--nd:0s">
-  <circle cx="28" cy="82" r="15" fill="#D9A426" filter="url(#lf-glow)"/>
-  <text x="28" y="87" text-anchor="middle" font-size="16" font-weight="900" font-family="Georgia,serif" fill="#0A3A30">$</text>
-</g>
-
-<!-- Nœud icône 💬 — Messagerie -->
-<g class="lf-ic" style="--nd:.9s">
-  <circle cx="52" cy="118" r="15" fill="#D9A426" filter="url(#lf-glow)"/>
-  <rect x="42" y="111" width="20" height="13" rx="3" fill="#0A3A30"/>
-  <polygon points="45,124 50,130 56,124" fill="#0A3A30"/>
-  <circle cx="48" cy="117" r="1.8" fill="#D9A426"/>
-  <circle cx="52" cy="117" r="1.8" fill="#D9A426"/>
-  <circle cx="56" cy="117" r="1.8" fill="#D9A426"/>
-</g>
-
-<!-- Nœud icône 🛒 — Commerce -->
-<g class="lf-ic" style="--nd:1.8s">
-  <circle cx="172" cy="82" r="15" fill="#D9A426" filter="url(#lf-glow)"/>
-  <path d="M161,77 L164,77 L167,87 L179,87 L180,81 L165,81" stroke="#0A3A30" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="167" cy="91" r="2.2" fill="#0A3A30"/>
-  <circle cx="177" cy="91" r="2.2" fill="#0A3A30"/>
-</g>
-
-<!-- Nœud icône 🏢 — Institution -->
-<g class="lf-ic" style="--nd:2.7s">
-  <circle cx="148" cy="118" r="15" fill="#D9A426" filter="url(#lf-glow)"/>
-  <rect x="140" y="113" width="16" height="12" fill="none" stroke="#0A3A30" stroke-width="2"/>
-  <rect x="144" y="108" width="8" height="5" fill="none" stroke="#0A3A30" stroke-width="1.8"/>
-  <rect x="142" y="116" width="4" height="4" fill="#0A3A30"/>
-  <rect x="150" y="116" width="4" height="4" fill="#0A3A30"/>
-</g>
-
-</svg>
+    <canvas id="heroTree" class="hero-logo hero-tree" width="544" height="520" role="img" aria-label="Baobab — l'arbre numérique africain, animé"></canvas>
     </div><!-- /.hero-logo-wrap -->
 
     <div class="hero-tagline">Payer<span class="tg-dot">·</span>Identifier<span class="tg-dot">·</span>Communiquer<span class="tg-dot">·</span>Même sans réseau</div>
@@ -4386,5 +4279,6 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
+<script src="assets/baobab-tree.js" defer></script>
 </body>
 </html>
