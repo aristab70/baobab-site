@@ -1,0 +1,15 @@
+  #baoMeshMap { background:#0d1117; }
+  #baoMeshMap .bao-tip {
+    background:rgba(14,20,32,.9)!important;
+    border:1px solid rgba(255,255,255,.15)!important;
+    color:rgba(246,241,231,.9)!important;
+    font-family:Inter,sans-serif!important;
+    font-size:10px!important;
+    font-weight:600!important;
+    padding:2px 7px!important;
+    border-radius:4px!important;
+    box-shadow:none!important;
+    white-space:nowrap!important;
+  }
+  #baoMeshMap .bao-tip::before { display:none!important; }
+  #baoMeshMap .leaflet-attribution-flag { display:none!important; }
