@@ -176,17 +176,8 @@ function baoApplyLang(lang) {
   if (sel) sel.value = lang;
 }
 
-function baoDetectByIP() {
-  fetch('https://ipapi.co/json/')
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      var country = d.country_code || '';
-      var lang = COUNTRY_LANG[country] || baoDetectLang();
-      baoApplyLang(lang);
-    })
-    .catch(function(){ baoApplyLang(baoDetectLang()); });
-}
+/* Detection par IP (ipapi.co) retiree le 09/12/2026 : elle envoyait l'adresse de chaque visiteur a un tiers. */
 
 document.addEventListener('DOMContentLoaded', function() {
-  baoDetectByIP();
+  baoApplyLang('fr'); // dictionnaires EN/ES/PT/AR incomplets : selecteur masque en attendant
 });

@@ -24,13 +24,13 @@
 <meta name="twitter:description" content="Payer, s'identifier, communiquer — même sans réseau. Bêta fermée au Cameroun : inscrivez-vous.">
 <meta name="twitter:image" content="https://baobabsuper.app/assets/img/og-baobab.jpg">
 <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></noscript>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,300;9..144,1,400;9..144,1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,ital,wght@9..144,0,300;9..144,0,400;9..144,0,500;9..144,0,600;9..144,0,700;9..144,1,300;9..144,1,400;9..144,1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"></noscript>
-<link rel="stylesheet" href="assets/css/site1.css?v=20261209">
+<link rel="stylesheet" href="assets/css/site1.css?v=20261209b">
 
 <!-- ── SYSTÈME I18N MULTI-LANGUE ── -->
-<script src="assets/js/page1.js?v=20261209" defer></script>
+<script src="assets/js/page1.js?v=20261209b" defer></script>
+<noscript><style>.fd,.fd2,.fd3{opacity:1 !important;transform:none !important}</style></noscript>
 </head>
 <body>
 
@@ -51,7 +51,7 @@
     <span></span><span></span><span></span>
   </button>
 <div style="display:flex;align-items:center;gap:.5rem;margin-left:.5rem;">
-      <select id="baoLangSel" onchange="baoApplyLang(this.value)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(246,241,231,.85);font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;padding:.3rem .5rem;border-radius:6px;cursor:pointer;outline:none;letter-spacing:.04em;">
+      <select id="baoLangSel" hidden aria-hidden="true" tabindex="-1" onchange="baoApplyLang(this.value)" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:rgba(246,241,231,.85);font-family:'JetBrains Mono',monospace;font-size:.7rem;font-weight:600;padding:.3rem .5rem;border-radius:6px;cursor:pointer;outline:none;letter-spacing:.04em;">
         <option value="fr">🇫🇷 FR</option>
         <option value="en">🇬🇧 EN</option>
         <option value="es">🇪🇸 ES</option>
@@ -152,7 +152,7 @@
             <div class="lc-prog-title">Cible Cameroun · M18</div>
             <div class="lc-prog-sub">9,5 M utilisateurs actifs mensuels · 59% des adultes</div>
           </div>
-          <div class="lc-prog-pct" id="lcPctCM">0,13%</div>
+          <div class="lc-prog-pct" id="lcPctCM">—</div>
         </div>
         <div class="lc-prog-bar"><div class="lc-prog-fill cm" id="lcFillCM" style="width:0%"></div></div>
       </div>
@@ -164,7 +164,7 @@
             <div class="lc-prog-title">Cible Afrique · M60</div>
             <div class="lc-prog-sub">1,4 Md habitants adressables · 50+ pays · 6 vagues linguistiques</div>
           </div>
-          <div class="lc-prog-pct" id="lcPctAF">0,0009%</div>
+          <div class="lc-prog-pct" id="lcPctAF">—</div>
         </div>
         <div class="lc-prog-bar"><div class="lc-prog-fill af" id="lcFillAF" style="width:0%"></div></div>
       </div>
@@ -181,7 +181,7 @@
 <div class="stats-bar" style="margin:0;border-radius:0;">
   <div class="stat fd"><div class="stat-v">5</div><div class="stat-l">Couches de connexion</div></div>
   <div class="stat fd2"><div class="stat-v">9</div><div class="stat-l">Sources d'identité</div></div>
-  <div class="stat fd3"><div class="stat-v">100%</div><div class="stat-l">Données hébergées en Afrique</div></div>
+  <div class="stat fd3"><div class="stat-v">44</div><div class="stat-l">Modules au catalogue</div></div>
 </div>
 
 <!-- ── POURQUOI ── -->
@@ -1122,12 +1122,12 @@
           </div>
         </div>
       </div>
-      <div id="wlError" class="wl-error" style="display:none;"></div>
+      <div id="wlError" class="wl-error" role="alert" style="display:none;"></div>
       <button class="wl-submit" id="wlSubmit" type="button">
         <span id="wlSubmitText">Rejoindre la liste d'attente</span>
         <svg id="wlSpinner" style="display:none;" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
       </button>
-      <p class="wl-legal" id="wl-legal-txt">Données hébergées en Afrique · Conformité RGPD · Jamais revendues</p>
+      <p class="wl-legal" id="wl-legal-txt">Vos coordonnées servent uniquement à vous prévenir de l'ouverture · Jamais revendues · <a href="confidentialite.html" style="color:inherit;text-decoration:underline;">Confidentialité</a></p>
     </div>
 
     <!-- Success state -->
@@ -1149,7 +1149,7 @@
   </div>
 
   <div class="cta-trust">
-    <span class="cta-trust-item">✓ Données hébergées en Afrique</span>
+    <span class="cta-trust-item">✓ Données jamais revendues</span>
     
     <span class="cta-trust-item">✓ Chiffrement E2EE</span>
     <span class="cta-trust-item">✓ Fonctionne hors ligne</span>
@@ -1166,11 +1166,11 @@
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Produit</div>
-      <a href="#">Bao eID</a>
-      <a href="#">Bao Pay</a>
-      <a href="#">Bao Messenger</a>
-      <a href="#">Bao Marché</a>
-      <a href="#">Bao Mesh</a>
+      <a href="#eid">Bao eID</a>
+      <a href="#modules">Bao Pay</a>
+      <a href="#modules">Bao Messenger</a>
+      <a href="#modules">Bao Marketplace</a>
+      <a href="#mesh">Bao Mesh</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Entreprise</div>
@@ -1181,7 +1181,7 @@
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Légal</div>
-      <a href="#">Confidentialité</a>
+      <a href="confidentialite.html">Confidentialité</a>
       
       
       <a href="mailto:contact@baobabsuper.app">contact@baobabsuper.app</a>
@@ -1193,11 +1193,12 @@
   </div>
 </footer>
 
-<script src="assets/js/page2.js?v=20261209" defer></script>
+<script src="assets/js/page2.js?v=20261209b" defer></script>
 
-<link rel="stylesheet" href="assets/css/site2.css?v=20261209">
-<script src="assets/js/page3.js?v=20261209" defer></script>
+<link rel="stylesheet" href="assets/css/site2.css?v=20261209b">
+<script src="assets/baobab-tree.js?v=20261209b" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+<script src="assets/js/page3.js?v=20261209b" defer></script>
 
-<script src="assets/baobab-tree.js" defer></script>
 </body>
 </html>

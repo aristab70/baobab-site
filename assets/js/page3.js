@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', function() {
     center: [5.5, 12.3],
     zoom: 6,
     zoomControl: false,
-    attributionControl: false,
+    attributionControl: true,
     dragging: false,
     touchZoom: false,
     scrollWheelZoom: false,
@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', function() {
   });
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
     crossOrigin: true
   }).addTo(map);
   var cities = [

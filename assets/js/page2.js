@@ -155,11 +155,15 @@ document.querySelectorAll('.open-modal').forEach(btn=>{
 
     try{
       const ENDPOINT='https://api.baobabsuper.app/api/v1/waitlist';
+      const ctl=new AbortController();
+      const delai=setTimeout(()=>ctl.abort(),12000); // pas de spinner sans fin si l'API ne repond pas
       const res=await fetch(ENDPOINT,{
         method:'POST',
         headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify(payload)
+        body:JSON.stringify(payload),
+        signal:ctl.signal
       });
+      clearTimeout(delai);
       const data=await res.json();
       if(!data.success){
         submitBtn.disabled=false;
@@ -217,18 +221,18 @@ document.querySelectorAll('.open-modal').forEach(btn=>{
 
   /* WhatsApp share */
   document.getElementById('shareWA').addEventListener('click',()=>{
-    const msg=encodeURIComponent('Je viens de rejoindre la liste d\'attente de Baobab 🌳 — l\'app qui remplace WhatsApp, MoMo et Jumia en une seule. Beta au Cameroun en 2026 ! Rejoins-nous : https://baobab.app');
+    const msg=encodeURIComponent('Je viens de rejoindre la liste d\'attente de Baobab 🌳 — l\'app qui remplace WhatsApp, MoMo et Jumia en une seule. Bêta fermée au Cameroun. Rejoins-nous : https://baobabsuper.app');
     window.open('https://wa.me/?text='+msg,'_blank');
   });
 
   /* Copy link */
   document.getElementById('copyLink').addEventListener('click',async()=>{
     try{
-      await navigator.clipboard.writeText('https://baobab.app');
+      await navigator.clipboard.writeText('https://baobabsuper.app');
       document.getElementById('copyTxt').textContent='Lien copié !';
       setTimeout(()=>document.getElementById('copyTxt').textContent='Copier le lien',2000);
     }catch(e){
-      document.getElementById('copyTxt').textContent='https://baobab.app';
+      document.getElementById('copyTxt').textContent='https://baobabsuper.app';
     }
   });
 })();

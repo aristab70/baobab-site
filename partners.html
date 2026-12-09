@@ -78,14 +78,14 @@ footer{background:#1A1915;padding:2.5rem 5vw;}
     <a href="/careers.html">Carrières</a>
     <a href="mailto:contact@baobabsuper.app">Contact</a>
     <a href="/partners.html" style="color:var(--b);font-weight:600;">Partenaires</a>
-    <a href="/#waitlist" class="nav-cta">Rejoindre la beta</a>
+    <a href="/#rejoindre" class="nav-cta">Rejoindre la beta</a>
   </div>
 </nav>
 
 <div class="hero">
   <div class="eyebrow">Partenariats stratégiques</div>
   <h1>Intégrez l'infrastructure<br><em>numérique de l'Afrique.</em></h1>
-  <p>Baobab n'est pas une application. C'est une plateforme ouverte. Banques, télécoms, institutions publiques, startups : devenez partenaire et accédez à des millions d'utilisateurs africains.</p>
+  <p>Baobab n'est pas une application. C'est une plateforme ouverte. Banques, télécoms, institutions publiques, startups : devenez partenaire et préparez avec nous l'accès à des millions d'utilisateurs africains.</p>
 </div>
 
 <hr>
@@ -110,12 +110,12 @@ footer{background:#1A1915;padding:2.5rem 5vw;}
       <div class="ptype-ico">🏛️</div>
       <div class="ptype-title">Institutions Publiques</div>
       <div class="ptype-desc">Ministères, mairies, agences : dématérialisez vos services via Bao eGov et touchez vos citoyens là où ils sont déjà connectés.</div>
-      <div class="ptype-items"><span class="ptype-item">PPP</span><span class="ptype-item">eGov API</span><span class="ptype-item">PKI ANTIC</span><span class="ptype-item">38 ministères</span></div>
+      <div class="ptype-items"><span class="ptype-item">PPP</span><span class="ptype-item">eGov API</span><span class="ptype-item">PKI ANTIC</span><span class="ptype-item">Services publics</span></div>
     </div>
     <div class="ptype">
       <div class="ptype-ico">🚀</div>
       <div class="ptype-title">Startups & Développeurs</div>
-      <div class="ptype-desc">Construisez des mini-applications sur la plateforme Baobab via TCMPP et accédez immédiatement à la base d'utilisateurs existante.</div>
+      <div class="ptype-desc">Construisez des mini-applications sur la plateforme Baobab via TCMPP et accédez à la base d'utilisateurs de Baobab dès son ouverture.</div>
       <div class="ptype-items"><span class="ptype-item">Mini-programs</span><span class="ptype-item">Bao API</span><span class="ptype-item">Developer SDK</span><span class="ptype-item">Rev Share</span></div>
     </div>
   </div>
@@ -129,7 +129,7 @@ footer{background:#1A1915;padding:2.5rem 5vw;}
   <div class="why-grid">
     <div class="why-card"><div class="why-num">1,4Md</div><div class="why-title">Utilisateurs adressables</div><div class="why-desc">50+ pays africains, 6 vagues linguistiques. Votre intégration scale automatiquement.</div></div>
     <div class="why-card"><div class="why-num">1er</div><div class="why-title">Avantage pionnier</div><div class="why-desc">Les partenaires fondateurs bénéficient de conditions préférentielles et d'une visibilité prioritaire.</div></div>
-    <div class="why-card"><div class="why-num">0</div><div class="why-title">Coût d'acquisition</div><div class="why-desc">Vos produits sont distribués à travers notre base utilisateur existante. Pas de nouveau canal à construire.</div></div>
+    <div class="why-card"><div class="why-num">0</div><div class="why-title">Coût d'acquisition</div><div class="why-desc">Vos produits sont distribués à travers la base d'utilisateurs de Baobab. Pas de nouveau canal à construire.</div></div>
   </div>
 </div>
 
@@ -138,7 +138,7 @@ footer{background:#1A1915;padding:2.5rem 5vw;}
 <div class="section">
   <div class="partner-form">
     <h3>Démarrons une<br><em>conversation.</em></h3>
-    <p>Remplissez ce formulaire et notre équipe partnerships vous contacte sous 72h.</p>
+    <p>Remplissez ce formulaire et notre équipe partenariats vous recontacte.</p>
     <div class="form-grid">
       <div class="form-field"><label>Prénom *</label><input type="text" placeholder="Votre prénom"></div>
       <div class="form-field"><label>Nom *</label><input type="text" placeholder="Votre nom"></div>
@@ -159,7 +159,29 @@ footer{background:#1A1915;padding:2.5rem 5vw;}
       <div class="form-field"><label>Téléphone</label><input type="tel" placeholder="+237 6XX XXX XXX"></div>
       <div class="form-field form-full"><label>Votre projet de partenariat</label><textarea placeholder="Décrivez en quelques lignes ce que vous souhaitez construire avec Baobab…"></textarea></div>
     </div>
-    <button class="form-submit" onclick="this.textContent='Envoi en cours…';setTimeout(()=>{this.textContent='Message envoyé ✓';this.style.background='#00D68F';},1500);">Envoyer ma demande →</button>
+    <button class="form-submit" id="ptSubmit" type="button">Envoyer ma demande →</button>
+    <p id="ptMsg" role="alert" style="margin-top:.9rem;font-size:.85rem;min-height:1.2em;"></p>
+    <script>
+    /* Envoi REEL de la demande (avant le 09/12/2026, le bouton affichait « Message envoyé » sans rien envoyer). */
+    (function(){
+      var b=document.getElementById('ptSubmit'), m=document.getElementById('ptMsg'); if(!b) return;
+      var grille=b.parentNode.querySelector('.form-grid');
+      b.addEventListener('click',async function(){
+        var c=grille.querySelectorAll('input,select,textarea');
+        var d={prenom:c[0].value.trim(),nom:c[1].value.trim(),organisation:c[2].value.trim(),type:c[3].value,email:c[4].value.trim(),telephone:c[5].value.trim(),projet:c[6].value.trim()};
+        if(!d.prenom||!d.nom||!d.organisation||!d.type||!d.email){m.style.color='#C2410C';m.textContent='Remplissez les champs marqués d\'une étoile.';return;}
+        b.disabled=true;b.textContent='Envoi en cours…';m.textContent='';
+        try{
+          var ctl=new AbortController(), t=setTimeout(function(){ctl.abort();},12000);
+          var r=await fetch('https://api.baobabsuper.app/api/v1/partners',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d),signal:ctl.signal});
+          clearTimeout(t); var j=await r.json();
+          if(j.success){b.textContent='Demande envoyée ✓';m.style.color='#0F7A4A';m.textContent='Bien reçu. Notre équipe vous recontacte.';return;}
+          m.style.color='#C2410C';m.textContent=j.message||'Envoi refusé.';
+        }catch(e){m.style.color='#C2410C';m.textContent='Envoi impossible pour le moment. Écrivez-nous à contact@baobabsuper.app.';}
+        b.disabled=false;b.textContent='Envoyer ma demande →';
+      });
+    })();
+    </script>
   </div>
 </div>
 
