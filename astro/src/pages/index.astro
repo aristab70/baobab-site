@@ -29,9 +29,9 @@ const nbModules = d.univers.reduce((n, u) => n + u.modules.length, 0);
 const notePortes = d.note_portes.split(' Qui construit')[0];
 
 const ecrans = [
-  { src: ecranAccueil, titre: 'Bao Home & Trust', texte: 'Votre identité, votre palier et votre score de confiance.' },
-  { src: ecranMessage, titre: 'Message & Office', texte: 'Messagerie, appels, courrier, documents : douze modules réunis.' },
-  { src: ecranPay, titre: 'Bao Pay & Wallet', texte: 'Scanner, envoyer, recevoir, retirer.' },
+  { src: ecranAccueil, court: 'Home', univers: 'Identité et confiance', titre: 'Bao Home & Trust', texte: 'Votre identité, votre palier et votre score de confiance.' },
+  { src: ecranMessage, court: 'Message', univers: 'Communication et bureautique', titre: 'Message & Office', texte: 'Messagerie, appels, courrier, documents : douze modules réunis.' },
+  { src: ecranPay, court: 'Pay', univers: 'Paiement et portefeuille', titre: 'Bao Pay & Wallet', texte: 'Scanner, envoyer, recevoir, retirer.' },
 ];
 
 const pays = [
@@ -151,20 +151,43 @@ const profilsForm = [
             images sont des captures du prototype, avec un compte invité.
           </p>
         </header>
-        <div class="trio mt-12 grid sm:grid-cols-3 gap-10 sm:gap-6">
-          {
-            ecrans.map((e) => (
-              <figure>
-                <div class="telephone telephone-petit" data-incline="10">
-                  <Image src={e.src} alt={`Écran ${e.titre} du prototype Baobab`} widths={[260, 400, 560]} sizes="(min-width: 640px) 30vw, 80vw" class="w-full h-auto block" />
-                </div>
-                <figcaption class="mt-5 text-center">
-                  <span class="font-heading text-xl text-[var(--bao-ivoire)]">{e.titre}</span>
-                  <span class="block text-sm text-[#f6f1e799] mt-1">{e.texte}</span>
-                </figcaption>
-              </figure>
-            ))
-          }
+        <!-- defilement a la Apple : le telephone reste fixe, son ecran change avec le texte -->
+        <div class="defile mt-10 md:mt-4" data-defile>
+          <div class="defile-scene" aria-hidden="true">
+            <div class="defile-tel telephone">
+              <div class="defile-ecrans">
+                {
+                  ecrans.map((e, i) => (
+                    <Image
+                      src={e.src}
+                      alt=""
+                      widths={[300, 420, 640]}
+                      sizes="(min-width: 768px) 300px, 190px"
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                      class:list={['defile-ecran', { actif: i === 0 }]}
+                      data-ecran={i}
+                    />
+                  ))
+                }
+              </div>
+            </div>
+            <ol class="defile-reperes">
+              {ecrans.map((e, i) => <li class:list={[{ actif: i === 0 }]} data-repere={i}>{e.court}</li>)}
+            </ol>
+          </div>
+          <ol class="defile-etapes">
+            {
+              ecrans.map((e, i) => (
+                <li class="defile-etape" data-etape={i}>
+                  <div class="defile-texte">
+                    <p class="etiquette text-[var(--bao-or)]">{e.univers}</p>
+                    <h3>{e.titre}</h3>
+                    <p class="defile-desc">{e.texte}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
         </div>
       </div>
     </section>
@@ -476,7 +499,7 @@ const profilsForm = [
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // apparition au defilement (le contenu reste visible sans JavaScript)
     const cibles = document.querySelectorAll(
-      '.bao section header, .bao .carte, .bao .univers, .bao .pilier, .bao .trio figure, .bao .rm-cadre, .bao .formulaire, .bao .etapes li'
+      '.bao section header, .bao .carte, .bao .univers, .bao .pilier, .bao .rm-cadre, .bao .formulaire, .bao .etapes li'
     );
     if ('IntersectionObserver' in window) {
       document.documentElement.classList.add('js-revele');
@@ -500,8 +523,8 @@ const profilsForm = [
       const max = +el.dataset.incline || 6;
       const repos = getComputedStyle(el).transform;
       const base = repos && repos !== 'none' ? repos + ' ' : '';
-      // la scene du hero et le trio donnent deja la perspective : ne pas la doubler
-      const dansScene = !!el.closest('.scene, .trio');
+      // la scene du hero donne deja la perspective : ne pas la doubler
+      const dansScene = !!el.closest('.scene');
       const avant = dansScene ? '' : 'perspective(1000px) ';
       const lift = dansScene ? '' : ' translateZ(6px)';
       el.addEventListener('pointermove', (ev) => {
@@ -520,6 +543,53 @@ const profilsForm = [
         el.style.transform = '';
       });
     });
+  })();
+</script>
+
+<script is:inline>
+  // Defilement a la Apple : l'etape au milieu de l'ecran choisit l'ecran du telephone ;
+  // la progression dans la section fait pivoter le telephone.
+  (function () {
+    const zone = document.querySelector('[data-defile]');
+    if (!zone) return;
+    const ecrans = [...zone.querySelectorAll('[data-ecran]')];
+    const reperes = [...zone.querySelectorAll('[data-repere]')];
+    const etapes = [...zone.querySelectorAll('[data-etape]')];
+    const tel = zone.querySelector('.defile-tel');
+    let courant = 0;
+    function montrer(i) {
+      if (i === courant) return;
+      ecrans.forEach((el, k) => {
+        el.classList.toggle('actif', k === i);
+        el.classList.toggle('passe', k < i);
+      });
+      reperes.forEach((el, k) => el.classList.toggle('actif', k === i));
+      courant = i;
+    }
+    etapes[0].classList.add('actif');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entrees) =>
+          entrees.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const i = +e.target.dataset.etape;
+            etapes.forEach((el, k) => el.classList.toggle('actif', k === i));
+            montrer(i);
+          }),
+        { rootMargin: '-45% 0px -45% 0px' }
+      );
+      etapes.forEach((el) => io.observe(el));
+    }
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let attente = false;
+    function pivoter() {
+      attente = false;
+      const r = zone.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
+      tel.style.setProperty('--ry', `${(-12 + 24 * p).toFixed(2)}deg`);
+    }
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(pivoter); } }, { passive: true });
+    pivoter();
   })();
 </script>
 
@@ -848,24 +918,130 @@ const profilsForm = [
   @keyframes bao-flotte { 50% { transform: translateY(-14px); } }
   @keyframes bao-sol { 50% { transform: scale(0.86); opacity: 0.7; } }
 
-  /* trio de produits : eventail en perspective, celui du milieu en avant */
-  .bao .trio { perspective: 1600px; }
-  .bao .telephone-petit {
-    max-width: 260px;
-    margin: 0 auto;
-    box-shadow:
-      inset 0 0 0 1px #3a3830,
-      1px 1px 0 #26251f,
-      2px 2px 0 #201f1a,
-      3px 3px 0 #1a1915,
-      0 40px 70px -25px rgba(0, 0, 0, 0.6),
-      0 80px 110px -50px rgba(0, 0, 0, 0.5);
+  /* ═══ defilement a la Apple : telephone fixe, ecrans qui se succedent ═══ */
+  .bao .defile {
+    display: grid;
+    grid-template-columns: 1fr;
   }
-  @media (min-width: 640px) {
-    .bao .trio figure:nth-child(1) .telephone-petit { transform: rotateY(24deg) translateZ(-30px) scale(0.94); }
-    .bao .trio figure:nth-child(2) .telephone-petit { transform: translateZ(40px) scale(1.06); }
-    .bao .trio figure:nth-child(3) .telephone-petit { transform: rotateY(-24deg) translateZ(-30px) scale(0.94); }
-    .bao .trio figure:nth-child(2) { z-index: 1; }
+  .bao .defile-scene {
+    position: sticky;
+    top: 64px;
+    z-index: 2;
+    height: 54vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    perspective: 1400px;
+    /* le texte qui remonte passe sous la scene */
+    background: linear-gradient(var(--bao-vert) 88%, rgba(15, 76, 63, 0));
+  }
+  .bao .defile-tel {
+    width: min(190px, calc((54vh - 70px) * 0.4828));
+    transform: rotateY(var(--ry, -10deg)) rotateX(4deg);
+    transition: transform 0.25s linear;
+  }
+  .bao .defile-ecrans {
+    position: relative;
+    aspect-ratio: 784 / 1624;
+    border-radius: 2.15rem;
+    overflow: hidden;
+    background: #f6f1e7;
+  }
+  .bao .defile-ecran {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateY(7%) scale(0.95);
+    transition:
+      opacity 0.7s ease,
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bao .defile-ecran.actif {
+    opacity: 1;
+    transform: none;
+  }
+  .bao .defile-ecran.passe {
+    opacity: 0;
+    transform: translateY(-6%) scale(1.04);
+  }
+  .bao .defile-reperes {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .bao .defile-reperes li {
+    font-family: var(--font-mono), monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    color: #f6f1e799;
+    border: 1px solid #f6f1e733;
+    transition: all 0.4s ease;
+  }
+  .bao .defile-reperes li.actif {
+    color: var(--bao-encre);
+    background: var(--bao-or);
+    border-color: var(--bao-or);
+  }
+  .bao .defile-etape {
+    min-height: 62vh;
+    display: flex;
+    align-items: center;
+  }
+  .bao .defile-texte {
+    opacity: 0.35;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .bao .defile-etape.actif .defile-texte {
+    opacity: 1;
+    transform: none;
+  }
+  .bao .defile-texte h3 {
+    font-family: var(--aw-font-heading);
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--bao-ivoire);
+    margin-top: 0.6rem;
+  }
+  .bao .defile-desc {
+    margin-top: 0.9rem;
+    font-size: 1.15rem;
+    line-height: 1.55;
+    color: #f6f1e7b3;
+    max-width: 28rem;
+  }
+  @media (min-width: 768px) {
+    .bao .defile {
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .bao .defile-scene {
+      grid-column: 2;
+      grid-row: 1;
+      top: 10vh;
+      height: 80vh;
+      background: none;
+    }
+    .bao .defile-tel {
+      width: min(300px, calc((80vh - 80px) * 0.4828));
+    }
+    .bao .defile-etapes {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .bao .defile-etape {
+      min-height: 80vh;
+    }
   }
 
   /* cartes en relief : ombres en couches, inclinaison sous la souris */
