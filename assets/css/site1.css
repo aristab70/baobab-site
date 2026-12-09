@@ -2178,6 +2178,29 @@ footer{background:var(--ink-2);padding:4rem 5vw 2.5rem;}
 @media(max-width:1100px){.portes-grid{grid-template-columns:repeat(2,1fr);}}
 @media(max-width:600px){.portes-grid{grid-template-columns:1fr;}.portes{margin-top:3rem;padding-top:2.5rem;}}
 /* == fin realite -> reponse == */
+/* == profils et partis pris (profils_partis_pris.py) == */
+.portes-grid-3{grid-template-columns:repeat(3,1fr);}
+.profil{border-top-color:var(--b);}
+.profil:nth-child(even){border-top-color:var(--b);}
+.profil-sig{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 .45rem;border-radius:10px;background:var(--b);color:var(--ivory);font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:700;letter-spacing:.04em;box-shadow:0 2px 8px rgba(15,76,63,.22);}
+.profil:nth-child(3n+2) .profil-sig{background:#8B6508;}
+.profil:nth-child(3n) .profil-sig{background:var(--ink-2);}
+.partis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:2.2rem;}
+.parti{background:linear-gradient(170deg,#0F4C3F 0%,#0A3A30 100%);color:var(--ivory);border-radius:18px;padding:1.6rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.8rem;box-shadow:0 10px 28px rgba(15,76,63,.18),inset 0 1px 0 rgba(255,255,255,.08);}
+.parti-titre{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:#fff;}
+.parti-promesse{font-size:.92rem;line-height:1.5;color:#E9D9A8;font-weight:500;}
+.parti .porte-why{color:var(--ivory);border-left-color:var(--g3);}
+.parti .pillar-lbl{color:#E3BE55;}
+.parti .pillar-lbl-ans{color:#E3BE55;margin:.2rem 0 -.2rem;}
+.parti-preuves{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;}
+.parti-preuves li{font-size:.84rem;line-height:1.5;color:rgba(246,241,231,.88);padding-left:1rem;position:relative;}
+.parti-preuves li::before{content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--g3);}
+.parti-preuves b{color:#fff;font-weight:600;}
+@media(max-width:1100px){.portes-grid-3{grid-template-columns:repeat(2,1fr);}.partis-grid{grid-template-columns:1fr;}}
+@media(max-width:600px){.portes-grid-3{grid-template-columns:1fr;}}
+.rm-geo-cn-date{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;font-weight:700;letter-spacing:.02em;color:var(--b);margin-top:.15rem;white-space:nowrap;}
+@media(max-width:600px){.rm-geo-axis-labels span:nth-child(even){visibility:hidden;}}
+/* == fin profils et partis pris == */
 /* == menu commun (nav_commun.py) == */
 .nav-links{gap:1.5rem;}
 .nav-links a{white-space:nowrap;}
