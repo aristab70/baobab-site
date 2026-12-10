@@ -1,0 +1,357 @@
+---
+// Page de telechargement de l'application. Rien n'est ecrit en dur sur la version :
+// version, build, date, taille et empreinte viennent du canal de mise a jour du serveur
+// (/api/v1/app/version et l'en-tete du fichier). Le bouton marche meme sans JavaScript (/apk).
+import Layout from '~/layouts/PageLayout.astro';
+import qr from '~/assets/qr-telecharger.svg?raw';
+
+const metadata = {
+  title: "Télécharger Baobab — Android et Huawei",
+  description: "Installer l'application Baobab sur un téléphone Android ou Huawei, et la mettre à jour.",
+  ignoreTitleTemplate: true,
+};
+---
+
+<Layout metadata={metadata}>
+  <div class="tel" data-appareil="inconnu">
+    <section class="relative overflow-hidden">
+      <div class="tel-fond" aria-hidden="true"></div>
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-14 md:pt-16 md:pb-20 grid lg:grid-cols-[1.2fr_.8fr] gap-12 items-start">
+        <div>
+          <p class="etiquette text-[var(--bao-or-fonce)] mb-5">Bêta fermée · Téléchargement</p>
+          <h1 class="titre">Installer Baobab <em>sur votre téléphone.</em></h1>
+          <p class="mt-6 text-lg text-[var(--bao-gris)] max-w-xl leading-relaxed">
+            Pendant la bêta, l'application s'installe depuis cette page. Elle n'est pas encore dans les magasins
+            d'applications.
+          </p>
+
+          <!-- Android et Huawei compatibles -->
+          <div class="pour pour-android mt-8">
+            <a href="/apk" class="btn-primary" data-bouton>Télécharger pour Android</a>
+            <p class="mt-3 text-sm text-[var(--bao-gris)] max-w-md">
+              Fonctionne aussi sur les Huawei qui acceptent les applications Android (HarmonyOS 2 à 4).
+            </p>
+          </div>
+
+          <!-- iPhone -->
+          <div class="pour pour-ios mt-8 encart">
+            <p class="font-semibold text-[var(--bao-encre)]">Baobab n'est pas encore disponible sur iPhone.</p>
+            <p class="mt-1 text-[var(--bao-gris)]">
+              Inscrivez-vous à la bêta : vous serez prévenu dès que la version iPhone sera prête.
+            </p>
+            <a href="/#rejoindre" class="btn-secondary mt-4">Rejoindre la bêta</a>
+          </div>
+
+          <!-- Huawei recents : HarmonyOS 5 et plus -->
+          <div class="pour pour-harmony mt-8 encart">
+            <p class="font-semibold text-[var(--bao-encre)]">Ce téléphone n'accepte pas les applications Android.</p>
+            <p class="mt-1 text-[var(--bao-gris)]">
+              Les Huawei sous HarmonyOS 5 et plus demandent une version à part. Elle est à l'étude.
+            </p>
+            <a href="/#rejoindre" class="btn-secondary mt-4">Rejoindre la bêta</a>
+          </div>
+
+          <!-- Ordinateur : on passe par le telephone -->
+          <div class="pour pour-ordinateur mt-8 flex flex-wrap items-center gap-6">
+            <div class="qr" role="img" aria-label="Code QR vers baobabsuper.app/telecharger" set:html={qr} />
+            <div class="max-w-xs">
+              <p class="font-semibold text-[var(--bao-encre)]">Scannez ce code avec votre téléphone.</p>
+              <p class="mt-1 text-[var(--bao-gris)]">
+                Ou ouvrez <span class="adresse">baobabsuper.app/telecharger</span> dans son navigateur.
+              </p>
+              <a href="/apk" class="lien mt-3 inline-block">Télécharger le fichier sur cet ordinateur</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fiche de version : remplie par le serveur, jamais a la main -->
+        <aside class="fiche" aria-label="Version publiée">
+          <p class="etiquette text-[var(--bao-or-fonce)]">Version publiée</p>
+          <p class="fiche-version" data-champ="version">—</p>
+          <dl>
+            <div><dt>Build</dt><dd data-champ="build">—</dd></div>
+            <div><dt>Taille</dt><dd data-champ="taille">—</dd></div>
+            <div><dt>Publiée le</dt><dd data-champ="date">—</dd></div>
+            <div><dt>Système</dt><dd>Android 7 et plus</dd></div>
+          </dl>
+          <p class="fiche-notes" data-champ="notes" hidden></p>
+          <details>
+            <summary>Vérifier le fichier (SHA-256)</summary>
+            <p class="empreinte" data-champ="sha256">—</p>
+          </details>
+          <p class="fiche-etat" data-etat hidden>Informations de version indisponibles pour le moment. Le téléchargement fonctionne.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pour pour-android pour-ordinateur border-t border-[var(--bao-lin)] py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6">
+        <p class="etiquette text-[var(--bao-or-fonce)]">Sur Android</p>
+        <h2 class="titre-2 mt-3">Trois gestes, dans cet ordre.</h2>
+        <ol class="gestes mt-10 grid md:grid-cols-3 gap-8">
+          <li>
+            <h3>Téléchargez le fichier</h3>
+            <p>Touchez « Télécharger pour Android » et laissez le téléchargement finir. Le fichier est lourd : préférez le Wi-Fi.</p>
+          </li>
+          <li>
+            <h3>Autorisez l'installation</h3>
+            <p>
+              À la première installation, Android demande d'autoriser votre navigateur à installer des applications.
+              Acceptez, puis revenez en arrière.
+            </p>
+          </li>
+          <li>
+            <h3>Ouvrez Baobab</h3>
+            <p>Touchez « Installer », puis « Ouvrir ». L'application apparaît avec vos autres applications.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="border-t border-[var(--bao-lin)] py-14 md:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-12">
+        <div>
+          <p class="etiquette text-[var(--bao-or-fonce)]">Mettre à jour</p>
+          <h2 class="titre-2 mt-3">La nouvelle version s'installe par-dessus l'ancienne.</h2>
+          <p class="mt-5 text-[var(--bao-gris)] max-w-md leading-relaxed">
+            Revenez sur cette page, téléchargez, installez. Vos comptes, vos messages et vos réglages restent sur le
+            téléphone. Ne désinstallez pas l'application avant.
+          </p>
+        </div>
+        <div>
+          <p class="etiquette text-[var(--bao-or-fonce)]">Autres téléphones</p>
+          <ul class="autres mt-4">
+            <li><strong>iPhone</strong><span>Pas encore disponible.</span></li>
+            <li><strong>Huawei, HarmonyOS 2 à 4</strong><span>Même fichier qu'Android.</span></li>
+            <li><strong>Huawei, HarmonyOS 5 et plus</strong><span>Version à part, à l'étude.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<script is:inline>
+  (function () {
+    var racine = document.querySelector('.tel');
+    if (!racine) return;
+    var ua = navigator.userAgent || '';
+    var appareil = 'ordinateur';
+    if (/OpenHarmony|ArkWeb/i.test(ua) && !/Android/i.test(ua)) appareil = 'harmony';
+    else if (/Android/i.test(ua)) appareil = 'android';
+    else if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) appareil = 'ios';
+    racine.setAttribute('data-appareil', appareil);
+
+    function poser(champ, texte) {
+      var e = racine.querySelector('[data-champ="' + champ + '"]');
+      if (e && texte) { e.textContent = texte; e.hidden = false; }
+    }
+    function taille(octets) {
+      var mo = octets / 1048576;
+      return mo >= 1000 ? (mo / 1024).toFixed(1).replace('.', ',') + ' Go' : Math.round(mo) + ' Mo';
+    }
+    fetch('/api/v1/app/version?build=0&plateforme=android', { headers: { Accept: 'application/json' } })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        var d = j && j.data && j.data.derniere;
+        if (!d) throw new Error('vide');
+        poser('version', d.version);
+        poser('build', String(d.build));
+        poser('sha256', d.sha256);
+        poser('notes', d.notes);
+        if (d.publie_le) {
+          var quand = new Date(d.publie_le);
+          if (!isNaN(quand)) poser('date', quand.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }));
+        }
+        if (d.fichier) {
+          return fetch('/downloads/' + encodeURIComponent(d.fichier), { method: 'HEAD' }).then(function (r) {
+            var n = Number(r.headers.get('content-length'));
+            if (r.ok && n > 0) poser('taille', taille(n));
+          });
+        }
+      })
+      .catch(function () {
+        var e = racine.querySelector('[data-etat]');
+        if (e) e.hidden = false;
+      });
+  })();
+</script>
+
+<style is:global>
+  .tel .etiquette {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .tel .titre {
+    font-family: var(--aw-font-heading);
+    font-weight: 400;
+    font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--bao-encre);
+    text-wrap: balance;
+    font-variation-settings: 'opsz' 144;
+  }
+  .tel .titre em {
+    font-style: italic;
+    color: var(--bao-vert);
+  }
+  .tel .titre-2 {
+    font-family: var(--aw-font-heading);
+    font-weight: 400;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--bao-encre);
+    text-wrap: balance;
+    max-width: 22ch;
+  }
+  .tel .tel-fond {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 55% at 85% 10%, rgba(217, 164, 38, 0.13), transparent 70%),
+      radial-gradient(50% 50% at 5% 0%, rgba(15, 76, 63, 0.08), transparent 70%);
+    pointer-events: none;
+  }
+
+  /* Un seul bloc par appareil. Sans JavaScript (« inconnu »), Android et le code QR restent visibles. */
+  .tel .pour { display: none; }
+  .tel[data-appareil='inconnu'] .pour-android,
+  .tel[data-appareil='inconnu'] .pour-ordinateur,
+  .tel[data-appareil='android'] .pour-android,
+  .tel[data-appareil='ios'] .pour-ios,
+  .tel[data-appareil='harmony'] .pour-harmony,
+  .tel[data-appareil='ordinateur'] .pour-ordinateur { display: block; }
+  .tel[data-appareil='inconnu'] div.pour-ordinateur,
+  .tel[data-appareil='ordinateur'] div.pour-ordinateur { display: flex; }
+  .tel[data-appareil='inconnu'] div.pour-ordinateur .lien { display: none; }
+
+  .tel .encart {
+    border-left: 3px solid var(--bao-or);
+    padding: 0.2rem 0 0.2rem 1.1rem;
+    max-width: 30rem;
+  }
+  .tel .adresse {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.92em;
+    color: var(--bao-encre);
+    white-space: nowrap;
+  }
+  .tel .lien {
+    color: var(--bao-vert);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-size: 0.95rem;
+  }
+  .tel .qr {
+    width: 148px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 1px 1px rgba(26, 25, 21, 0.05), 0 10px 24px rgba(15, 76, 63, 0.12);
+    flex: none;
+  }
+  .tel .qr svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+  .tel .qr svg path { stroke: var(--bao-vert-nuit); }
+
+  /* La fiche de version : une etiquette de papier, meme matiere que le carre du logo de l'accueil. */
+  .tel .fiche {
+    position: relative;
+    background: linear-gradient(155deg, #fbf7ee 0%, #f4ecdb 100%);
+    border-radius: 12px;
+    padding: 1.5rem 1.5rem 1.25rem;
+    box-shadow:
+      0 1px 1px rgba(26, 25, 21, 0.05),
+      0 6px 10px rgba(15, 76, 63, 0.08),
+      0 20px 38px rgba(15, 76, 63, 0.14),
+      inset 0 0 0 1px rgba(15, 76, 63, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    transform: rotate(-1.2deg);
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .tel .fiche::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 18px;
+    height: 18px;
+    background: linear-gradient(135deg, transparent 50%, rgba(15, 76, 63, 0.07) 50%, rgba(15, 76, 63, 0.12) 100%);
+    border-radius: 0 12px 0 6px;
+  }
+  .tel .fiche-version {
+    font-family: var(--aw-font-heading);
+    font-size: 3.4rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--bao-vert);
+    margin: 0.5rem 0 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .tel .fiche dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-top: 1px dashed rgba(15, 76, 63, 0.2);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.8rem;
+  }
+  .tel .fiche dt { color: var(--bao-gris); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.7rem; padding-top: 0.1rem; }
+  .tel .fiche dd { color: var(--bao-encre); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+  .tel .fiche-notes { margin-top: 0.9rem; font-size: 0.9rem; color: var(--bao-gris); }
+  .tel .fiche details { margin-top: 0.9rem; border-top: 1px dashed rgba(15, 76, 63, 0.2); padding-top: 0.7rem; }
+  .tel .fiche summary { cursor: pointer; font-size: 0.85rem; color: var(--bao-vert); }
+  .tel .empreinte {
+    margin-top: 0.5rem;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: var(--bao-encre);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .tel .fiche-etat { margin-top: 0.8rem; font-size: 0.82rem; color: var(--bao-or-fonce); }
+
+  /* Les trois gestes forment une vraie suite : la numerotation porte l'ordre. */
+  .tel .gestes { counter-reset: geste; list-style: none; padding: 0; }
+  .tel .gestes li { counter-increment: geste; border-top: 2px solid var(--bao-vert); padding-top: 1rem; }
+  .tel .gestes li::before {
+    content: counter(geste);
+    font-family: var(--aw-font-heading);
+    font-size: 2.2rem;
+    line-height: 1;
+    color: var(--bao-or-fonce);
+    display: block;
+    margin-bottom: 0.6rem;
+  }
+  .tel .gestes h3 { font-weight: 600; font-size: 1.05rem; color: var(--bao-encre); }
+  .tel .gestes p { margin-top: 0.4rem; color: var(--bao-gris); line-height: 1.6; }
+
+  .tel .autres { list-style: none; padding: 0; }
+  .tel .autres li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-top: 1px solid var(--bao-lin);
+  }
+  .tel .autres li:last-child { border-bottom: 1px solid var(--bao-lin); }
+  .tel .autres strong { color: var(--bao-encre); font-weight: 600; }
+  .tel .autres span { color: var(--bao-gris); text-align: right; }
+
+  .tel a:focus-visible,
+  .tel summary:focus-visible { outline: 2px solid var(--bao-vert); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tel .fiche { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+    .tel .fiche:hover { transform: rotate(0deg) translateY(-2px); }
+  }
+  @media (max-width: 1023px) {
+    .tel .fiche { transform: none; margin-inline: 0; }
+  }
+</style>

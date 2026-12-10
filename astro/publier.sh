@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copie la page d'accueil compilee (dist/) a la racine du site, sans toucher aux autres pages.
+# Copie les pages compilees (dist/ : accueil, telecharger) a la racine du site, sans toucher aux autres pages.
 set -euo pipefail
 ici="$(cd "$(dirname "$0")" && pwd)"
 racine="$(dirname "$ici")"
@@ -9,4 +9,10 @@ cp -r "$ici/dist/_astro" "$racine/_astro"
 for f in index.html 404.html robots.txt sitemap-index.xml sitemap-0.xml; do
   cp "$ici/dist/$f" "$racine/$f"
 done
-echo "publie dans $racine : index.html, 404.html, _astro/, robots.txt, sitemaps"
+# pages en dossier (servies a /<nom>/ par le frontal)
+for d in telecharger; do
+  test -f "$ici/dist/$d/index.html" || { echo "dist/$d absent"; exit 1; }
+  rm -rf "$racine/$d"
+  cp -r "$ici/dist/$d" "$racine/$d"
+done
+echo "publie dans $racine : index.html, 404.html, telecharger/, _astro/, robots.txt, sitemaps"
